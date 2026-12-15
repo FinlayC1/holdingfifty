@@ -33,7 +33,7 @@ const PROJ = { up: [(x, y) => x, (x, y) => -y], side: [(x, y) => -y, (x, y) => -
 V.LAYERS = [['sites', 'Embedded sites'], ['units', 'Power stations'], ['lines', 'Power lines'], ['load', 'Line loading'], ['flow', 'Flow arrows'], ['bounds', 'Boundaries'], ['ics', 'Interconnectors'], ['wind', 'Wind'], ['isobars', 'Isobars'], ['cloud', 'Cloud'], ['volt', 'Voltage'], ['names', 'Names']];
 class GMap {
   constructor(el, o = {}) {
-    this.el = el; this.o = o; this.proj = o.proj || 'up'; this.L = { sites: 1, units: 1, lines: 1, load: 1, flow: 1, bounds: 1, ics: 1, wind: 0, isobars: 0, cloud: 0, volt: 0, names: 1, ...o.layers }; this.off = new Set(); this.k = 0; this.sel = null; this.ph = 0;
+    this.el = el; this.o = o; this.proj = o.proj || 'up'; this.L = { sites: 1, units: 1, lines: 1, load: 1, flow: 1, bounds: 0, ics: 1, wind: 0, isobars: 0, cloud: 0, volt: 0, names: 1, ...o.layers }; this.off = new Set(); this.k = 0; this.sel = null; this.ph = 0;
     el.classList.add('gmap'); this.cv = el.appendChild(document.createElement('canvas')); this.cv.tabIndex = 0; this.cv.setAttribute('role', 'img'); this.cv.setAttribute('aria-label', 'Map of the electricity network of Great Britain'); this.tip = el.appendChild(document.createElement('div')); this.tip.className = 'tip'; this.base = document.createElement('canvas'); this.sl = document.createElement('canvas');
     this.ro = new ResizeObserver(() => { this.refit(); this.draw(); }); this.ro.observe(el); this.ptr(); }
   kill() { this.ro.disconnect(); this.el.textContent = ''; }

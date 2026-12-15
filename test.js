@@ -48,3 +48,7 @@ test('every action and phone call works', () => {
   assert(Sim.CALLS.length > 15); for (let seed = 1; seed < 4; seed++) { calm({ seed }); Sim.run(300); for (const k of Sim.CALLS) Sim.EV.phone(k); for (const m of S().msg) if (m.done == null) Sim.choose(m.id, seed % m.ch.length);
     for (const k of Object.keys(A)) for (const a of OWN[k] || [[0, 100], [3, -200], [5, 1]]) Sim.act(k, ...a); Sim.run(600); sane('actions, seed ' + seed); Sim.report(); }
 });
+
+test('every frequency readout shows three decimals', () => {
+  calm(); Sim.run(60); assert(/Range \d+\.\d{3}–\d+\.\d{3}/.test(Sim.report().P[0][3])); Sim.act('target', 50.05); assert(S().log.some(l => l.txt.includes('50.050 Hz')));
+});
