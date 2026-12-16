@@ -2,7 +2,7 @@
 
 A browser game about running Great Britain's electricity control room. Keep supply equal to demand, keep frequency at 50 Hz, and keep the lights on.
 
-**Unofficial fan-made simulation. Not made, endorsed or checked by NESO, National Grid, Elexon or any company named in it. Not for operational use.**
+**Unofficial simulation. Not made, endorsed or checked by NESO, National Grid, Elexon or any company named in it. Not for operational or training use.**
 
 ## Play
 
