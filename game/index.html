@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Holding Fifty: GB electricity control room simulator</title>
-<meta name="description" content="Run Great Britain's electricity system for a shift. Every power source on the map, real network, real events. Unofficial.">
+<meta name="description" content="Run Great Britain's electricity system for a shift. The real wall, every power source, every town, real events on the grid of the day. Unofficial.">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2310161b'/%3E%3Cpath d='M3 16c4-14 9-14 13 0s9 14 13 0' fill='none' stroke='%23f3f6f7' stroke-width='3'/%3E%3C/svg%3E">
 </head>
@@ -12,11 +12,12 @@
 <header id="top" hidden>
   <button type="button" id="menu" data-u='["menu"]' aria-label="Menu">Menu</button>
   <div class="clk"><b id="ck"></b><span id="dt"></span></div>
-  <div class="tb" id="tbf"><b id="tf">50.00</b><span>Hz</span></div>
+  <div class="tb" id="tbf"><b id="tf">50.000</b><span>Hz</span></div>
   <div class="tb"><b id="td"></b><span>GW demand</span></div>
   <div class="tb" id="tbg"><b id="tg"></b><span id="tgl"></span></div>
   <div class="tb x1"><b id="tc"></b><span>balancing cost</span></div>
   <button type="button" id="al" data-u='["open","alm"]'></button>
+  <button type="button" id="mb" data-u='["open","comms"]'>Messages</button>
   <div class="grow"></div>
   <div class="seg" id="spd" role="group" aria-label="Game speed"></div>
   <div class="seg" id="vw" role="group" aria-label="Screen layout"></div>
@@ -28,9 +29,14 @@
 <dialog id="dlg"></dialog>
 <noscript>This game needs JavaScript.</noscript>
 <script src="data.js"></script>
+<script src="eras.js"></script>
 <script src="sim.js"></script>
 <script src="events.js"></script>
+<script src="towns.js"></script>
+<script src="comms.js"></script>
+<script src="wall.js"></script>
 <script src="map.js"></script>
 <script src="ui.js"></script>
+<script src="room.js"></script>
 </body>
 </html>
