@@ -1,6 +1,6 @@
 // Engine self-test. Run with: node test.js
 const assert = require('assert');
-require('./game/data.js'); const Sim = require('./game/sim.js'); require('./game/events.js');
+require('./game/data.js'); require('./game/eras.js'); const Sim = require('./game/sim.js'); require('./game/events.js'); require('./game/towns.js'); require('./game/comms.js');
 const { M, R, A } = Sim, S = () => Sim.S, MAN = { energy: 0, network: 0, voltage: 0, strategy: 0, response: 0, restore: 0 };
 const test = (n, f) => { const t = Date.now(); f(); console.log(`ok  ${n}  (${Date.now() - t} ms)`); };
 const sane = w => { for (const [k, v] of Object.entries({ f: S().f, dem: S().dem, mech: R.mech, E: R.E, price: S().price })) assert(Number.isFinite(v), `${w}: ${k} is ${v}`); for (const x of R.fl) assert(Number.isFinite(x), w + ': flow is not a number'); for (const z of S().z) assert(Number.isFinite(z.v), w + ': voltage is not a number'); };
@@ -51,4 +51,16 @@ test('every action and phone call works', () => {
 
 test('every frequency readout shows three decimals', () => {
   calm(); Sim.run(60); assert(/Range \d+\.\d{3}–\d+\.\d{3}/.test(Sim.report().P[0][3])); Sim.act('target', 50.05); assert(S().log.some(l => l.txt.includes('50.050 Hz')));
+});
+
+test('9 August 2019: the real holding loses the first stage, a modern one does not', () => {
+  const go = rs => { const c = Sim.cfgOf(Sim.SCN.find(s => s.id == 'aug19')); c.auto = { response: 0 }; if (rs) c.rs = rs; Sim.newGame(c); const E0 = R.E; while (S().t < c.t + 1.45 * 3600) Sim.step(); return [S().st.fmin, S().st.lfdd, E0]; };
+  const [lo, n, inertia] = go(); assert(lo > 48.7 && lo < 48.9 && n == 1, `nadir ${lo}, ${n} stages`); assert(Math.abs(inertia / 1e3 - 210) < 35, 'inertia ' + inertia);
+  const [lo2, n2] = go({ DC: { lo: 1400, hi: 1200 }, DM: { lo: 450, hi: 450 }, DR: { lo: 480, hi: 480 }, MFR: { lo: 350, hi: 350 } }); assert(n2 == 0 && lo2 > 49.1, `modern nadir ${lo2}`);
+});
+
+test('historic grids open with the mix that was really metered', () => {
+  for (const sc of Sim.SCN.filter(s => s.cfg.era)) { const c = Sim.cfgOf(sc); c.auto = {}; Sim.newGame(c); const F = M.E.fuel, f = R.fuel, chk = (n, a, b, tol) => assert(Math.abs(a - b) <= Math.max(tol, b * .08), `${sc.id} ${n}: ${Math.round(a)} v ${b}`);
+    chk('nuclear', f[0] || 0, F.NUCLEAR, 300); chk('gas', f[1] || 0, F.CCGT || 0, 700); chk('coal', f[17] || 0, F.COAL || 0, 300); chk('wind', (f[6] || 0) + (f[7] || 0), F.WIND || 0, 200); chk('demand', R.ndem, Sim.eAt(M.E.nd, S().t), 600);
+    for (const u of M.u) assert(!/Dogger Bank|Sofia/.test(u.n) || M.E.yr > 2023, u.n + ' in ' + sc.id); sane(sc.id); }
 });
