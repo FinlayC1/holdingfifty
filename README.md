@@ -1,6 +1,6 @@
 # Holding Fifty
 
-A browser game about running Great Britain's electricity control room. Keep supply equal to demand, keep frequency at 50 Hz, and keep the lights on.
+A browser game about running Great Britain's electricity control room. Order power stations up and down by screen or by telephone, keep frequency at 50 Hz, and keep the lights on.
 
 **Unofficial simulation. Not made, endorsed or checked by NESO, National Grid, Elexon or any company named in it. Not for operational or training use.**
 
@@ -8,15 +8,44 @@ A browser game about running Great Britain's electricity control room. Keep supp
 
 Download the folder and open `game/index.html` in a modern browser. There is nothing to install or build. Everything runs offline except one optional button, "Use live conditions", which reads public figures from Elexon.
 
-Start with **First shift**, which has a coach. Space starts and pauses the clock. Keys 1 to 5 set the speed. V changes the layout.
+Start with **First shift**, which has a coach. Space starts and pauses the clock. Keys 1 to 5 set the speed. V changes the layout. R answers the telephone, H puts a call on hold, and T jumps to the text box.
+
+## Running the desk
+
+Nothing balances itself. Demand moves, the market's plan is never quite right, and frequency drifts until you do something about it.
+
+- **Send it from the screen.** The Dispatch screen shows what would cover the gap, cheapest first. Change the amount, leave a station out, and send. Stations have two minutes to accept, and can refuse. When they refuse, they ring and say why.
+- **Or ring them.** "1 and 2 down to 350 and 3 off at nine." "No, 500 less from the station." "Sorry, yes, that was right." "What have you got spare?" Type it, or press the microphone and speak. They read it back and you confirm. Sometimes they mishear.
+- **Some things need a voice.** Emergency instructions and cutting customers off cannot be done by text.
+- **Move the cables.** Click one to see which way it is running, what is booked next and the prices at both ends. Set a level, a start and an end, and book it. Or ring the other side: "keep it at 1,390 until nine", "what time do we reach zero?" They quote a price, and you can haggle.
+- **They can say no.** Units have minimum run times, broken parts and empty lakes. Neighbouring countries have their own shortages.
+- **They ring you, too.** Stations, the fire service, the press, the weather forecaster. Ask them anything about it before you decide. They stay on the line afterwards if you want to know more.
+- **Two assistants sit beside you.** They tell you when frequency is drifting. Ask for 300 up or down and they find it. In Settings you can let them act by themselves.
+- **Pointers.** On the Simple layout only, a short hint says what is going wrong, never what to press. Turn it off in Settings.
+
+Callers speak aloud in your browser's own voices; mute them on the call or in Settings. Phones ring, engage and answer with the tones of the country you are calling. Settings also has free conversation using Chrome's own language model, which runs on your computer (desktop Chrome 148 or newer), and a switch for the lighter calls and stories.
+
+## Reasons to come back
+
+- **A shift of the day**, three hours long and the same for everyone, with a result you can copy and a run to keep going.
+- **Jobs on each shift**: test a line, return a circuit early, correct the clocks, plan a pickup.
+- **Eight stories** that carry on from shift to shift, if you switch the lighter calls on.
+- **Three goals** for each shift, and 35 awards.
+- **A career.** Experience earns you a chance at promotion. An authorisation panel decides, over the telephone.
+- **The morning paper**, which has its own view of how your night went.
 
 ## What is in it
 
 - **The real wall.** Expert and Wall show the diagram from the Electricity National Control Centre, traced from a published photograph: 510 substations and 1,086 circuits, each following the route it takes on the real wall, in the real colours. Around it sit the panels the real wall carries, fed by the simulation. Click a panel to enlarge it, click a line or substation for its readings, and open "How to read the wall" for a key.
 - **Every mapped source.** 3,922 entries: 507 larger units and 3,415 smaller sites, covering wind, solar, gas, nuclear, hydro, pumped storage, batteries, biomass, biogas, energy from waste, tidal, geothermal and hydrogen. 432 of them are still being built and 10 are in long-term outage. Rooftop solar is added by region.
+- **A page for every station.** Each unit on its own, what it is making and plans to make, what should be available over the next two days, its prices, which towns its power is reaching and along which lines, and who to ring. It opens from the map, the telephone, the tables and the dispatch screen.
+- **A demand model in ten parts.** Homes, heating, cars, shops and offices, industry, public buildings, data centres, railways, farms and losses, placed at every substation. Television pickups, breakdowns, sudden cloud and power cuts change it where they happen.
+- **Storage that behaves.** Pumped storage fills overnight and runs for the evening peak. Many batteries are tied up guarding frequency and cannot be dispatched.
+- **The grids next door.** France, Germany, the Netherlands, Belgium, Denmark, Norway and Ireland each have their own demand, plant and weather behind the scenes. That sets the price on each cable and how much they can spare.
+- **Weather that moves.** Depressions, fronts, rain and cloud cross the map, and every wind farm makes what the wind at its own hub allows. Storms shut turbines down.
 - **The real network.** 640 nodes and 1,331 circuits from NESO's 2025/26 transmission model, 21 monitored boundaries, the HVDC links inside Britain and ten interconnectors.
-- **Every town of about 20,000 people or more.** 562 places, on the Engineer map and in a searchable list. Each shows its population, its demand now and for the next 24 hours, what is using it, the substations that feed it, and the stations its power is coming from, traced through the live flows.
-- **People to talk to.** Every station with a control room, the neighbouring system operators, the network companies and the desks in the room. Use ready-made requests or type in plain English. They answer, refuse, and get in touch by themselves.
+- **Every town of about 20,000 people or more.** 562 places, on the Simple and Engineer maps and in a searchable list. Each shows its population, its demand now and for the next 24 hours, what is using it, and the stations and lines its power is coming through, traced on the live flows.
+- **People to talk to.** More than 370 contacts: every station with a control room, the neighbouring system operators, the network companies and the desks in the room. Each has a few people who take turns on shift, with their own manner, hobbies and memory.
 - **Real dispatch commands.** A console that sends bid-offer acceptances, MVAr and voltage instructions in the published EDL message format, with 35 typed commands. `HELP` lists them.
 - **20 scenarios.** 13 replay a real date on the grid of that day, from July 1990 to November 2026: the stations open then, their metered or notified output, the demand, the cable flows, and the wind, sun and temperature of the day. There is also a career, a build-your-own shift, random faults, storms, calm spells, demand disconnection and full blackout restoration.
 - **Four layouts.** Simple, Engineer, Expert (the wall above a desk of four monitors) and Wall.
@@ -30,11 +59,17 @@ Start with **First shift**, which has a coach. Space starts and pauses the clock
 ## What is simplified
 
 - Power flow is a DC load flow. Voltage is solved at every substation with a faster method than a full AC study.
-- A town's demand is worked out from its population, region, temperature and hour. The split between homes, business, industry, heating and vehicles uses national statistics. Nobody publishes metered demand for each town.
+- A town's demand is worked out from its population, region, temperature, hour and what is known to be there. Yearly totals for each use come within one percentage point of DUKES. How each use is spread over the day, and over the map, is an estimate. Nobody publishes metered demand for each town.
+- The neighbouring grids are one node each, with plant in price order. Over a simulated year their average prices come within about 10% of the published 2025 figures. Four substation demands missing from the published tables are estimated.
+- Weather is a set of moving pressure systems and fronts, not a forecast model. Over a year it gives about the right temperature, rain, cloud and wind output.
 - "Where its power comes from" uses proportional sharing, the usual way to trace power through a network. Electricity itself carries no label.
 - Plant prices, start times and the inertia of synchronous compensators are estimates where no public figure exists.
 - Boundary limits on past dates are estimates, never set below the flow metered at the start.
-- The people you message are invented. The names of the desks are real. A few labels on the photographed wall are not explained anywhere public, so those panels follow the most likely reading. The room camera is a drawing.
+- Everyone you speak to is invented, and every telephone number is from the ranges [Ofcom reserves for drama](https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbers-for-drama), so none can ring a real person. The names of the desks are real.
+- The network, voltage and planning desks are run by colleagues unless you take them. They never balance the system for you.
+- Local schemes that trim wind and hydro behind thin 132 kV lines are treated alike. The real ones each have their own list.
+- Station sizes are the most each unit had declared to the market by 15 December 2026, which for wind farms still being tested is less than the finished size.
+- Conversations follow written rules, so some sentences will still miss. An optional language model on your own computer can handle free chat; it never gives or takes orders, and the download route has not been tested with a real model. The microphone uses your browser's speech recognition, which may send sound to the browser's maker. A few labels on the photographed wall are not explained anywhere public, so those panels follow the most likely reading. The room camera is a drawing.
 - Shetland and Greenlink boxes are not on the photograph. They are added in free space.
 - Sources listed in public registers are included. The main register starts at 150 kW, and older entries at 1 MW, so very small sites other than rooftop solar are missing. The registers give no size for 105 sites.
 - Northern Ireland's sites and towns are on the map but not in the power flow, because SONI runs that grid.
@@ -45,7 +80,7 @@ Start with **First shift**, which has a coach. Space starts and pauses the clock
 node test.js
 ```
 
-20 checks: the load flow, a 24-hour automatic run, a large trip, saving, blackout restoration, every scenario and action, the 2019 event, the metered starting mixes, opening and closing dates, voltage, towns, the wall against the network, dispatch message layout, and every question you can ask in three different years.
+40 checks: the load flow, a 24-hour automatic run, a large trip, saving, blackout restoration, every scenario and action, the 2019 event, the metered starting mixes, opening and closing dates, voltage, towns, the wall against the network, dispatch message layout, every question you can ask in three different years, the telephone numbers, what typed speech means, orders by telephone, wrong read-backs, 300 ways of giving and correcting an order, 75 ways of booking a cable, every question a caller might be asked, holding and hanging up, haggling, whether frequency drifts when left alone, every caller and story, and whether ringing people beats sitting still.
 
 ## Files
 
@@ -56,11 +91,34 @@ node test.js
 | `game/towns.js` | Towns, their demand and their supply |
 | `game/wall.js` | The wall diagram |
 | `game/sim.js` | Physics, market, weather, control desks |
+| `game/demand.js` | Who uses power, where and when |
+| `game/abroad.js` | The neighbouring countries' grids |
+| `game/dispatch.js` | Electronic orders, replies and refusals |
+| `game/jobs.js` | Jobs to do during a shift |
 | `game/events.js` | Scenarios, faults, phone calls |
 | `game/comms.js` | Messages, dispatch format, command line |
+| `game/people.js` | Manners, stories, recurring callers |
+| `game/names.js` | Nearly 4,000 names by region |
+| `game/talk.js` | Small talk, explanations, questions people ask you |
+| `game/grasp.js` | Understands instructions: amounts, times, places, typing errors |
+| `game/answers.js` | What each kind of contact does with an instruction |
+| `game/orders.js` | Reads orders to stations: units, figures, corrections |
+| `game/links.js` | Reads orders and questions about cables |
+| `game/sense.js` | What callers know, and yes or no |
+| `game/facts.js` | Answers questions from live figures |
+| `game/chatter.js` | Anything that is not about work |
+| `game/guide.js` | What is moving and why, what to do next, advice on every alarm |
+| `game/screens.js` | Extra wall screens and the substation busbar diagram |
+| `game/mind.js` | Optional language model for free chat |
+| `game/phone.js` | Numbers, lines and conversations |
+| `game/career.js` | Goals, shift of the day, awards, the paper |
 | `game/map.js` | Maps, wall drawing and charts |
 | `game/ui.js` | Panels, layouts, menus |
+| `game/station.js` | The page for each station and the list of them |
+| `game/weather.js` | Weather maps, fronts and wind farms |
+| `game/usage.js` | The demand and dispatch screens |
 | `game/room.js` | The wall panels, the desk, console, messages and towns |
+| `game/handset.js` | The telephone on screen, tones, voices, microphone |
 
 ## Sources and licences
 
@@ -69,6 +127,11 @@ node test.js
 - ETYS network data, registers and demand: Supported by National Energy SO Open Data.
 - Elexon: Contains BMRS data © Elexon Limited copyright and database right 2026.
 - Dispatch messages: [EDL Message Interface Specification](https://neso.energy/document/33346/download). Spoken instructions: [Grid Code, Balancing Code 2](https://neso.energy/document/33881/download). Desks: [NESO's description of the control room](https://www.neso.energy/document/388821/download).
+- Telephones: [NESO's Control Telephony standard](https://www.neso.energy/document/287256/download). Assistants acting at 0.15 Hz: [a NESO engineer's account](https://neso.energy/news/day-life-assistant-national-balancing-engineer). Fusion pulses: [The Register on JET](https://www.theregister.co.uk/2017/09/25/geeks_guide_jet/?page=2).
+- Demand by use: [DUKES 2026, chapter 5](https://assets.publishing.service.gov.uk/media/6aba96e8997a4b2950ccf02c/DUKES_2026_Chapter_5.pdf). Television pickups: [NESO on the 2026 World Cup](https://www.neso.energy/news/neso-ready-record-electricity-demand-during-biggest-ever-fifa-world-cup).
+- Telephone tones: [ITU-T E.180](https://www.itu.int/dms_pub/itu-t/opb/sp/T-SP-E.180-2010-PDF-E.pdf). Which orders go by screen and which by voice: [Grid Code, Balancing Code 2](https://neso.energy/document/34106/download).
+- Prices next door: [SMARD](https://www.smard.de/page/en/topic-article/217400/219038), [RTE](https://assets.rte-france.com/prod/public/2026-02/Bilan-electrique-2025-principaux-resultats.pdf), [StackPath on Ireland](https://stackpath.ie/insights/why-irish-wholesale-electricity-expensive). Wind output: [WindEurope](https://www.rinnovabili.it/wp-content/uploads/2026/02/WindEurope-European-Stats-2025.pdf).
+- Station notes: [East Anglia THREE](https://www.offshorewind.biz/2026/12/15/first-power-from-east-anglia-three-reaches-uk-grid), [Dogger Bank B](https://www.sustainableconstruction-now.com/article/564545/british-consumer-goods-company-signs-10year-ppa-for-dogger-bank-b), [Sofia](https://sofiawindfarm.com/construction/), [Inch Cape](https://www.offshorewind.biz/2026/11/02/wind-turbine-installation-starts-at-inch-cape-site-offshore-scotland), [Dinorwig](https://www.newcivilengineer.com/latest/300m-first-phase-of-renewal-at-dinorwig-pumped-storage-plant-moves-forward-31-03-2026/), [Cruachan](https://www.drax.com/wp-content/uploads/2026/07/Drax-Half-Year-Results-RNS-30.07.2026.pdf), [nuclear closure dates](https://www.investegate.co.uk/announcement/rns/centrica--cna/further-life-extensions-for-nuclear-power-stations/9682685).
 - 9 August 2019: [National Grid ESO technical report](https://www.ofgem.gov.uk/sites/default/files/docs/eso_technical_report_-_final.pdf).
 - 1990 fuel shares: [Hansard, 13 November 1990](https://api.parliament.uk/historic-hansard/written-answers/1990/nov/13/electricity-generation).
 - Network geometry: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. The geometry in `game/data.js` derived from it is shared under the same licence.
