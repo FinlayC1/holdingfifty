@@ -6,7 +6,7 @@ A browser game about running Great Britain's electricity control room. Order pow
 
 ## Play
 
-Download the folder and open `game/index.html` in a modern browser. There is nothing to install or build. Everything runs offline except one optional button, "Use live conditions", which reads public figures from Elexon.
+**[Play it in your browser](https://finlayc1.github.io/nesosimulator/)**, or download the folder and open `game/index.html`. There is nothing to install or build. Everything runs offline except one optional button, "Use live conditions", which reads public figures from Elexon.
 
 Start with **First shift**, which has a coach. Space starts and pauses the clock. Keys 1 to 5 set the speed. V changes the layout. R answers the telephone, H puts a call on hold, and T jumps to the text box.
 
