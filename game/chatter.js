@@ -44,7 +44,7 @@ const SHAPE = [
   [/^(?:tell me|talk to me) (?:something )?about (.+)$/, (t, v) => /^(your?self|you)$/.test(t) ? null : v > 5 ? L(`${cap(flip(t))}? I could, but you’d want to sit down, and I’d want a pint.|How long have you got?`) : L(`I know nothing about ${flip(t)}. I could make something up.|You’re asking the wrong person. I do kettles and dials.`)],
   [/^(?:say|sing|repeat) (.+)$/, t => L(`Not on a recorded line.|“${cap(t)}.” There. Happy?`)],
   [/^(?:will|would) you (marry me|go out with me|be my .+)$/, () => L('I’m flattered. I’m also on shift until seven.|This call’s recorded. They’ll play it at my retirement do.')],
-  [/^(?:will|would|could|can) you (.+)$/, t => L(`I’d love to. I’m wired to this desk till seven.|Ask me when I’m off shift.|${cap(flip(t))}? Not in working hours.`)],
+  [/^(?:will|would|could|can) you (?!let me know|tell me|message|ring|shout)(.+)$/, t => L(`I’d love to. I’m wired to this desk till seven.|Ask me when I’m off shift.|${cap(flip(t))}? Not in working hours.`)],
   [/^(?:how|what) (?:tall|old|heavy|fit|rich|clever) are you$/, () => L('Enough. Next question.|More than I was, less than I will be.')],
   [/^how do (?:you|i|we) (.+)$/, t => L(`${cap(flip(t))}? Slowly, and with the instructions open.|Same way you do anything. Badly, until you don’t.`)],
   [/^(?:i am|i'm|im) (?:a |an |so |very |really |feeling )*(.+)$/, (t, v) => L(`${cap(t)}? You and me both.|Are you? Since when?|Well, don’t tell the shift manager.`)],
@@ -55,7 +55,7 @@ const SHAPE = [
   [/^i (?:went|was|did|saw|had|ate|lost|found|bought|broke) (.+)$/, () => L('Did you? And then what?|You never.|That’s more than I managed.')],
   [/^my (.+?) (?:is|are|has|have|just|died|left|broke|won|lost|got|said|thinks)\b.*$/, t => L(`Your ${t}? Go on.|How’s the ${t} taking it?|I’m sorry. Or well done. I’m never sure with other people’s ${t}.`)],
   [/^(.+?) (?:is|are) (?:so |really |very |just )?(good|great|brilliant|amazing|the best|lovely|nice|rubbish|shit|crap|awful|terrible|the worst|overrated|boring|stupid)$/, (t, v, m) => /good|great|brill|amaz|best|lovely|nice/.test(m[2]) == v > 4 ? L('Couldn’t agree more.|Finally, some sense on this line.') : L('I’ll have to disagree with you there.|We’re going to fall out, you and me.')],
-  [/^(?:haha|ha|lol|lmao|hehe|rofl)\w*\b.*$/, () => L('Glad somebody’s laughing.|I’m here all week. Literally. I’m on nights.')],
+  [/^(?:ha(?:ha)+\w*|ha|lol|lmao|(?:he)+|rofl)\b.*$/, () => L('Glad somebody’s laughing.|I’m here all week. Literally. I’m on nights.')],
   [/^(?:bored|boring|i'm bored|entertain me)$/, () => null]
 ];
 X.chatter = (c, raw, only) => { const x = clean(raw.toLowerCase().replace(/[’`]/g, "'").replace(/[?!.,;:"“”]+/g, ' ').replace(/\b(u|ya)\b/g, 'you').replace(/\br\b/g, 'are').replace(/\bwhats\b/g, "what's").replace(/\bwheres\b/g, "where's").replace(/\bwhos\b/g, "who's").replace(/^(so|and|but|ok|okay|right|well|hey|oi|hi|hello|um|er)\s+/g, '')); for (const [re, f] of SHAPE) { if (only && !only(re)) continue; const m = x.match(re); if (!m) continue; const t = clean(m[1] || m[2] || ''); const a = f(t, taste(c, bare(t)), m, c); if (a) { c.lastC = a; warm(c, .06); return a; } } return null; };
@@ -63,5 +63,5 @@ X.chatter = (c, raw, only) => { const x = clean(raw.toLowerCase().replace(/[’`
 const early = re => !/what is\|what's\|what are|\^why |\^how many|\(\?:i am|\^who\(|\^where|or \(\\w|haha/.test(re.source);
 X.social1 = (c, p, raw) => X.chatter(c, raw, early) || H.small(c, p) || X.chatter(c, raw);
 /* nothing at all to go on: still sounds like a person */
-X.idle = c => L('Sorry, you’ve lost me. Try me again?|I heard the words. Say it another way?|You’ll have to give me a bit more than that.|Is that a question or are you thinking out loud?');
+X.idle = (c, p) => X.blank(c, p);
 })();

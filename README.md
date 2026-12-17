@@ -14,12 +14,13 @@ Start with **First shift**, which has a coach. Space starts and pauses the clock
 
 Nothing balances itself. Demand moves, the market's plan is never quite right, and frequency drifts until you do something about it.
 
-- **Send it from the screen.** The Dispatch screen shows what would cover the gap, cheapest first. Change the amount, leave a station out, and send. Stations have two minutes to accept, and can refuse. When they refuse, they ring and say why.
+- **Send it from the screen.** The Dispatch screen shows what would cover the gap, cheapest first. Change the amount, leave a station out, and send. It is a request: nothing moves until the station accepts, and it can refuse. When it refuses, it rings and says why, and that limit then holds for the screens, the telephone, the optimiser and the plan until it is put right.
 - **Or ring them.** "1 and 2 down to 350 and 3 off at nine." "No, 500 less from the station." "Sorry, yes, that was right." "What have you got spare?" Type it, or press the microphone and speak. They read it back and you confirm. Sometimes they mishear.
 - **Some things need a voice.** Emergency instructions and cutting customers off cannot be done by text.
 - **Move the cables.** Click one to see which way it is running, what is booked next and the prices at both ends. Set a level, a start and an end, and book it. Or ring the other side: "keep it at 1,390 until nine", "what time do we reach zero?" They quote a price, and you can haggle.
 - **They can say no.** Units have minimum run times, broken parts and empty lakes. Neighbouring countries have their own shortages.
-- **They ring you, too.** Stations, the fire service, the press, the weather forecaster. Ask them anything about it before you decide. They stay on the line afterwards if you want to know more.
+- **They ring you, too.** Stations, the fire service, the press, the weather forecaster. Ask them anything about it before you decide. Tell them to wait an hour, offer a figure in between, or change your mind before you hang up. What they tell you is true of the grid: a line with a fire under it stays dead, and a substation with a drone over it cannot be switched, until it is clear.
+- **Ask anybody anything about their job.** A station can answer for every figure on its page. The owners of the lines can tell you what happens if one is lost. Typing a message works the same way as talking.
 - **Two assistants sit beside you.** They tell you when frequency is drifting. Ask for 300 up or down and they find it. In Settings you can let them act by themselves.
 - **Pointers.** On the Simple layout only, a short hint says what is going wrong, never what to press. Turn it off in Settings.
 
@@ -69,7 +70,7 @@ Callers speak aloud in your browser's own voices; mute them on the call or in Se
 - The network, voltage and planning desks are run by colleagues unless you take them. They never balance the system for you.
 - Local schemes that trim wind and hydro behind thin 132 kV lines are treated alike. The real ones each have their own list.
 - Station sizes are the most each unit had declared to the market by 15 December 2026, which for wind farms still being tested is less than the finished size.
-- Conversations follow written rules, so some sentences will still miss. An optional language model on your own computer can handle free chat; it never gives or takes orders, and the download route has not been tested with a real model. The microphone uses your browser's speech recognition, which may send sound to the browser's maker. A few labels on the photographed wall are not explained anywhere public, so those panels follow the most likely reading. The room camera is a drawing.
+- Conversations follow written rules, so some sentences will still miss. An optional language model on your own computer can help when the rules are unsure what you meant. It picks which true answer fits, or puts a loose order into plain words, which is then read back to you before anything moves. Figures always come from the game. Here it has only been tested with a stand-in model. The microphone uses your browser's speech recognition, which may send sound to the browser's maker. A few labels on the photographed wall are not explained anywhere public, so those panels follow the most likely reading. The room camera is a drawing.
 - Shetland and Greenlink boxes are not on the photograph. They are added in free space.
 - Sources listed in public registers are included. The main register starts at 150 kW, and older entries at 1 MW, so very small sites other than rooftop solar are missing. The registers give no size for 105 sites.
 - Northern Ireland's sites and towns are on the map but not in the power flow, because SONI runs that grid.
@@ -80,7 +81,7 @@ Callers speak aloud in your browser's own voices; mute them on the call or in Se
 node test.js
 ```
 
-40 checks: the load flow, a 24-hour automatic run, a large trip, saving, blackout restoration, every scenario and action, the 2019 event, the metered starting mixes, opening and closing dates, voltage, towns, the wall against the network, dispatch message layout, every question you can ask in three different years, the telephone numbers, what typed speech means, orders by telephone, wrong read-backs, 300 ways of giving and correcting an order, 75 ways of booking a cable, every question a caller might be asked, holding and hanging up, haggling, whether frequency drifts when left alone, every caller and story, and whether ringing people beats sitting still.
+52 checks: the load flow, a 24-hour automatic run, a large trip, saving, blackout restoration, every scenario and action, the 2019 event, the metered starting mixes, opening and closing dates, voltage, towns, the wall against the network, dispatch message layout, every question you can ask in three different years, the telephone numbers, what typed speech means, orders by telephone, wrong read-backs, more than 1,100 plain questions, what a station refuses and for how long, 300 ways of giving and correcting an order, 75 ways of booking a cable, every question a caller might be asked, holding and hanging up, haggling, whether frequency drifts when left alone, every caller and story, and whether ringing people beats sitting still.
 
 ## Files
 
@@ -106,10 +107,11 @@ node test.js
 | `game/links.js` | Reads orders and questions about cables |
 | `game/sense.js` | What callers know, and yes or no |
 | `game/facts.js` | Answers questions from live figures |
+| `game/ask.js` | More questions by who you ask, advice, follow-ups and courtesies |
 | `game/chatter.js` | Anything that is not about work |
 | `game/guide.js` | What is moving and why, what to do next, advice on every alarm |
 | `game/screens.js` | Extra wall screens and the substation busbar diagram |
-| `game/mind.js` | Optional language model for free chat |
+| `game/mind.js` | Optional language model: what did you mean, and free chat |
 | `game/phone.js` | Numbers, lines and conversations |
 | `game/career.js` | Goals, shift of the day, awards, the paper |
 | `game/map.js` | Maps, wall drawing and charts |
@@ -131,7 +133,7 @@ node test.js
 - Demand by use: [DUKES 2026, chapter 5](https://assets.publishing.service.gov.uk/media/6aba96e8997a4b2950ccf02c/DUKES_2026_Chapter_5.pdf). Television pickups: [NESO on the 2026 World Cup](https://www.neso.energy/news/neso-ready-record-electricity-demand-during-biggest-ever-fifa-world-cup).
 - Telephone tones: [ITU-T E.180](https://www.itu.int/dms_pub/itu-t/opb/sp/T-SP-E.180-2010-PDF-E.pdf). Which orders go by screen and which by voice: [Grid Code, Balancing Code 2](https://neso.energy/document/34106/download).
 - Prices next door: [SMARD](https://www.smard.de/page/en/topic-article/217400/219038), [RTE](https://assets.rte-france.com/prod/public/2026-02/Bilan-electrique-2025-principaux-resultats.pdf), [StackPath on Ireland](https://stackpath.ie/insights/why-irish-wholesale-electricity-expensive). Wind output: [WindEurope](https://www.rinnovabili.it/wp-content/uploads/2026/02/WindEurope-European-Stats-2025.pdf).
-- Station notes: [East Anglia THREE](https://www.offshorewind.biz/2026/12/15/first-power-from-east-anglia-three-reaches-uk-grid), [Dogger Bank B](https://www.sustainableconstruction-now.com/article/564545/british-consumer-goods-company-signs-10year-ppa-for-dogger-bank-b), [Sofia](https://sofiawindfarm.com/construction/), [Inch Cape](https://www.offshorewind.biz/2026/11/02/wind-turbine-installation-starts-at-inch-cape-site-offshore-scotland), [Dinorwig](https://www.newcivilengineer.com/latest/300m-first-phase-of-renewal-at-dinorwig-pumped-storage-plant-moves-forward-31-03-2026/), [Cruachan](https://www.drax.com/wp-content/uploads/2026/07/Drax-Half-Year-Results-RNS-30.07.2026.pdf), [nuclear closure dates](https://www.investegate.co.uk/announcement/rns/centrica--cna/further-life-extensions-for-nuclear-power-stations/9682685).
+- Station notes: [Ffestiniog](https://www.engie.co.uk/pumped-hydro-storage-en/first-hydro-refurbishment/), [East Anglia THREE](https://www.offshorewind.biz/2026/12/15/first-power-from-east-anglia-three-reaches-uk-grid), [Dogger Bank B](https://www.sustainableconstruction-now.com/article/564545/british-consumer-goods-company-signs-10year-ppa-for-dogger-bank-b), [Sofia](https://sofiawindfarm.com/construction/), [Inch Cape](https://www.offshorewind.biz/2026/11/02/wind-turbine-installation-starts-at-inch-cape-site-offshore-scotland), [Dinorwig](https://www.newcivilengineer.com/latest/300m-first-phase-of-renewal-at-dinorwig-pumped-storage-plant-moves-forward-31-03-2026/), [Cruachan](https://www.drax.com/wp-content/uploads/2026/07/Drax-Half-Year-Results-RNS-30.07.2026.pdf), [nuclear closure dates](https://www.investegate.co.uk/announcement/rns/centrica--cna/further-life-extensions-for-nuclear-power-stations/9682685).
 - 9 August 2019: [National Grid ESO technical report](https://www.ofgem.gov.uk/sites/default/files/docs/eso_technical_report_-_final.pdf).
 - 1990 fuel shares: [Hansard, 13 November 1990](https://api.parliament.uk/historic-hansard/written-answers/1990/nov/13/electricity-generation).
 - Network geometry: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. The geometry in `game/data.js` derived from it is shared under the same licence.
