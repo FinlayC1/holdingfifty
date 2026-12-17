@@ -1,7 +1,7 @@
 // Engine self-test. Run with: node test.js
 const assert = require('assert');
-require('./game/data.js'); require('./game/eras.js'); const Sim = require('./game/sim.js'); require('./game/abroad.js'); require('./game/events.js'); require('./game/towns.js'); require('./game/comms.js'); require('./game/demand.js'); require('./game/wall.js');
-require('./game/people.js'); require('./game/names.js'); require('./game/talk.js'); require('./game/grasp.js'); require('./game/phone.js'); require('./game/answers.js'); require('./game/chatter.js'); require('./game/sense.js'); require('./game/orders.js'); require('./game/links.js'); require('./game/dispatch.js'); require('./game/guide.js'); require('./game/facts.js'); require('./game/ask.js'); require('./game/jobs.js'); require('./game/career.js'); const X = Sim.Phone; X.me = 'Sam';
+require('./game/data.js'); require('./game/eras.js'); const Sim = require('./game/sim.js'); require('./game/abroad.js'); require('./game/events.js'); require('./game/towns.js'); require('./game/comms.js'); require('./game/demand.js'); require('./game/strength.js'); require('./game/localdata.js'); require('./game/local.js'); require('./game/wall.js');
+require('./game/people.js'); require('./game/names.js'); require('./game/talk.js'); require('./game/grasp.js'); require('./game/phone.js'); require('./game/answers.js'); require('./game/chatter.js'); require('./game/sense.js'); require('./game/orders.js'); require('./game/links.js'); require('./game/dispatch.js'); require('./game/guide.js'); require('./game/facts.js'); require('./game/ask.js'); require('./game/know.js'); require('./game/deep.js'); require('./game/jobs.js'); require('./game/career.js'); const X = Sim.Phone; X.me = 'Sam';
 const { M, R, A } = Sim, S = () => Sim.S, MAN = { energy: 0, network: 0, voltage: 0, strategy: 0, response: 0, restore: 0 };
 const later = []; const test = (n, f) => { const t = Date.now(), r = f(), ok = () => console.log(`ok  ${n}  (${Date.now() - t} ms)`); if (r?.then) later.push(r.then(ok)); else ok(); };
 const sane = w => { for (const [k, v] of Object.entries({ f: S().f, dem: S().dem, mech: R.mech, E: R.E, price: S().price })) assert(Number.isFinite(v), `${w}: ${k} is ${v}`); for (const x of R.fl) assert(Number.isFinite(x), w + ': flow is not a number'); for (const z of S().z) assert(Number.isFinite(z.v), w + ': voltage is not a number'); };
@@ -35,6 +35,22 @@ test('same seed, same shift, whatever was played before', () => {
 
 test('saving and loading carries on from the same place', () => {
   calm(); Sim.run(3600); const j = Sim.save(); Sim.run(600); const d = S().dem, f = S().f; Sim.load(j); Sim.run(600); assert(Math.abs(S().dem - d) < 400 && Math.abs(S().f - f) < .12, `${S().dem} v ${d}, ${S().f} v ${f}`);
+});
+
+test('every button command has one meaning, and every button has a command', () => {
+  const fs = require('fs'), own = {}, src = fs.readdirSync('game').filter(f => f.endsWith('.js') && f != 'data.js').map(f => [f, fs.readFileSync('game/' + f, 'utf8')]);
+  for (const [f, s] of src) for (const m of s.matchAll(/Object\.assign\(U, \{|const U = \{/g)) { // read the names at the top level of each list of commands
+    let i = m.index + m[0].length, d = 1, q = '', from = i; const end = () => { const k = s.slice(from, i).replace(/\/\*[^]*?\*\//g, '').trim().match(/^[\w$]+/)?.[0]; if (k) { assert(!own[k], `${k} is in both ${own[k]} and ${f}`); own[k] = f; } from = i + 1; };
+    for (; d; i++) { const c = s[i]; if (q) { if (c == '\\') i++; else if (c == q) q = ''; } else if ('\'"`'.includes(c)) q = c; else if ('({['.includes(c)) d++; else if (')}]'.includes(c)) { if (!--d) end(); } else if (c == ',' && d == 1) end(); }
+  }
+  for (const [f, s] of src) for (const m of s.matchAll(/\bU\.(\w+) = /g)) { assert(!own[m[1]], `${m[1]} is set twice`); own[m[1]] = f; }
+  for (const [f, s] of src) for (const m of s.matchAll(/\bub\([^\n]*?\['(\w+)'/g)) assert(own[m[1]], `${f} has a button for ${m[1]}, which does nothing`);
+  assert(Object.keys(own).length > 50 && own.stay);
+});
+
+test('staying on after a shift keeps the grid going', () => {
+  const c = Sim.cfgOf(Sim.SCN.find(s => s.id == 'winter')); c.auto = {}; Sim.newGame(c); Sim.run(1e6); const t = S().t; assert.equal(t, S().tend); Sim.run(60); assert.equal(S().t, t, 'the clock stops at the end');
+  S().tend += 12 * 3600; Sim.run(1e6); assert.equal(S().t, t + 12 * 3600); sane('twelve hours more'); assert.equal(S().st.lfdd, 0);
 });
 
 test('blackout restores from stations that can start themselves', () => {
@@ -192,6 +208,41 @@ test('with a model running: it only chooses between true answers, its orders are
   L0.plain = 'unit 1 to 420'; assert.equal(await Mind.plain({ id: who('Drax') }, 'could one have a lie down'), null, 'a figure nobody said'); L0.mode = 'junk'; [c, a] = await chat('Drax', 'what is your minimum stable output'); assert(/215/.test(a) && !/4,321/.test(a), a); X.hang(c.n, 1); L0.mode = 'fail'; for (let k = 0; k < 4; k++) { [c, a] = await chat('Drax', 'what is your minimum stable output'); assert(/215/.test(a), a); X.hang(c.n, 1); } assert.equal(X.free, null, 'it kept asking a model that had stopped'); assert(seen.length > 4); globalThis.UI = UI0;
 });
 
+test('every part of the live game is in words, true, and findable; the model may speak from it but never invent a figure', async () => {
+  const before = later.slice(); await new Promise(r => setTimeout(r, 0)); await Promise.all(before); desk('winter'); Sim.run(900); const L = Sim.know.all(); assert(L.length > 200, L.length + ' lines'); for (const q of L) assert(/^[A-Z0-9“£]/.test(q.t) && /[.”?]$/.test(q.t) && !/NaN|undefined|\.\./.test(q.t), q.t); assert.equal(new Set(Object.keys(Sim.know.PART)).size >= 18, true);
+  for (const [t, re] of [['how full are the norwegian lakes', /Norwegian lakes are \d+%/], ['what frequency are the irish at', /Their frequency’s/], ['how strong is the grid at ifa', /IFA is .*ratio/], ['what is the carbon intensity', /grams of carbon/], ['how full are the batteries', /batteries are \d+% charged/], ['whats the voltage in wales', /Wales is at \d+ kilovolts/], ['how much inertia has scotland got', /Scotland has \d+ of the inertia/]]) assert(re.test(Sim.know.find(t, '', 1)[0].t), t + ' -> ' + Sim.know.find(t, '', 1)[0].t);
+  const UI0 = globalThis.UI; globalThis.UI = { set: {}, keep() {}, toast() {}, P: {}, U: {}, html() {}, ub: () => '', esc: t => t, modal() {} }; delete require.cache[require.resolve('./game/mind.js')]; require('./game/mind.js'); let reply = [], sys = ''; Mind.st = 'on'; X.free = async () => null; Mind.gen = async m => { sys = m[0].content; return reply.length > 1 ? reply.shift() : reply[0]; }; const c = ring(who('Drax')), hz = S().f.toFixed(2);
+  reply = [`We’re at ${hz} and nobody’s shouting. The kettle’s on.`]; let a = await Mind.speak(c, 'is everyone calm'); assert(/kettle/.test(a.t), JSON.stringify(a)); assert(/Frequency is/.test(sys) && /Drax/.test(sys), 'the model was not shown the game'); reply = ['There are 4,321 megawatts on it. I’d not worry.', 'I’d not worry.']; a = await Mind.speak(c, 'is everyone calm'); assert(!/4,321/.test(a.t), a.t); reply = ['It’s 777 and 888.']; assert.equal(await Mind.speak(c, 'is everyone calm'), null, 'two invented figures and nothing else'); reply = ['DO: unit 1 to 400']; assert.equal(await Mind.speak(c, 'make it a bit lower love'), null, 'a figure nobody said'); reply = ['DO: unit 1 to 400']; assert.equal((await Mind.speak(c, 'sit the first one on 400')).go, 'unit 1 to 400'); X.hang(c.n, 1); globalThis.UI = UI0; X.free = null;
+});
+
+test('the harder subjects: inertia, voltage, faults and the grids abroad, asked plainly', () => {
+  desk('winter'); Sim.run(900); const ids = { g: who('Drax'), t: 'tso-FR', o: 'to-n', d: 'dno-9', r: 'nbe' }, lost = /don’t know that one|can’t help with that|not sure what you’re after/; let n = 0; for (const [w, d, re, f, ex] of X.DEEP) for (const t of ex) for (const r of w.split(' ')) { if (!ids[r]) continue; const q = X.kit.con(ids[r]), c = { id: q.id, k: q.k, nm: q.n, p: Sim.person(q.id), q: [], tr: [], st: 'talk', n: -1, w: 1, seed: S().seed }; X.heard(c, t); const a = c.q.map(z => z.x).filter(Boolean).join(' '); n++; assert(a && !lost.test(a) && !/NaN|undefined/.test(a), `${r} “${t}” -> ${a}`); } assert(n > 90, n + ' asked');
+  const on = () => Object.values(S().bl || {}).filter(v => v == 1).length, b0 = on(), c = ring('to-e'); tell(c, 'switch two reactors in in the south east please'); assert(on() >= b0 + 2, 'nothing was switched'); const e0 = R.Ek.sc; tell(c, 'stand the compensator at Grain down'); assert(M.sync.some((q, i) => /Grain/.test(q.n) && !S().sy[i]), 'it is still running'); Sim.run(5); assert(R.Ek.sc < e0 - 1500); X.hang(c.n, 1);
+});
+
+test('the grid is as stiff as what is turning on it, region by region', () => {
+  calm(); Sim.run(900); const Q = Sim.str, sum = L => L.reduce((a, b) => a + b, 0); assert(Math.abs(sum([...R.Ez]) - R.E) < 1, 'the regions do not add up'); assert(Math.abs(sum(Q.parts().map(p => p.e)) * 1e3 - R.E) < 200, 'the parts do not add up'); const i = M.u.findIndex((u, i) => /Torness/.test(u.n) && S().u[i].st == 2), z = M.u[i].z, e = R.E, ez = R.Ez[z]; const est = Q.at(z, S().u[i].p, M.u[i].H); Sim.trip(i, 600); assert(R.E < e - 3000 && R.Ez[z] < ez - 3000); Sim.run(40); const w = S().lsw; assert(w && w.z == z, 'nothing swung'); assert(w.pk > 2 && w.pk < 120, w.pk + ' mHz'); assert(Math.abs(Math.abs(w.r[z]) - est) < .06, `felt ${w.r[z]}, expected ${est}`);
+  const n = M.ic.find(c => c.n == 'IFA').nd, k = M.adj[n].find(([j]) => !S().ck[j])[0]; Sim.ckFault(k, 'test', 1); assert(S().dip.z.some(q => q[0] == M.nz[n] && q[1] < 80), 'no dip'); assert(S().dip.ic.length, 'IFA did not notice');
+  const j = M.sync.findIndex(q => q.nd != null); Sim.act('sync', j, 0); Sim.run(2); const off = R.E; assert.equal(Sim.act('sync', j, 1), ''); Sim.run(60); assert(R.E - off < M.sync[j].e, 'it started at once'); Sim.run(500); assert(S().sy[j] <= S().t);
+});
+
+test('voltage: banks are switched where they are needed, one at a time, and yours stay put', () => {
+  calm(); Sim.run(1200); const b = M.bank.filter(q => !q.k && !S().bk[q.id] && Sim.bankUp(q) && q.q > 100)[0], v0 = R.v[b.n]; assert.equal(Sim.act('bank', b.id, 1), ''); assert(S().bk[b.id] && R.v[b.n] < v0, 'a reactor should pull voltage down'); Sim.run(3600); assert(S().bk[b.id], 'the desk undid it'); Sim.act('bank', b.id, ''); for (let z = 0; z < 14; z++) assert(S().z[z].v > 380 && S().z[z].v < 420, Sim.ZN[z][1] + ' ' + S().z[z].v); const [lo, hi] = Sim.unitQ(M.u.findIndex((u, i) => u.t == 1 && S().u[i].st == 2)); assert(lo < 0 && hi > 0);
+});
+
+test('the grids abroad keep their own time, break by themselves, and only give what they have', () => {
+  calm(); Sim.run(60); const A = Sim.abroad, t = S().t; for (const c of ['FR', 'NL', 'BE', 'DK', 'NO', 'IE', 'NI']) { const g = A.give(c), v = A.volt(c, t), f = A.f(c); assert(f > 49.7 && f < 50.3 && g.mkt >= 0 && g.mkt <= g.cable + 10 && v.v > v.b * .9 && v.v < v.b * 1.12, c); } assert(A.f('FR') == A.f('NL') && A.f('FR') != A.f('NO') && A.f('IE') != A.f('NO')); assert(A.e('NO') > 120 && A.e('NO') < 275 && A.e('IE') >= 28); const r = A.reactors(t); assert.equal(r.all, 57); assert(Math.abs(r.mw - A.at(t).FR.N * 1e3) < 1700);
+  const k = A.EVA.findIndex(e => e.c == 'IE'), s0 = A.spare('IE', t + 3600); assert(A.strike(k)); Sim.run(4); assert(A.f('IE') < 49.9, 'their frequency did not move'); assert(A.spare('IE', t + 3600) < s0); assert.equal(A.news('IE').length, 1); const j = M.ic.findIndex(c => c.n == 'Viking Link'), q = A.EVA.findIndex(e => e.make(t, .5).ic == 'Viking Link'); assert(A.strike(q)); assert(S().ic[j].av < .6 && /Jutland/i.test(S().ic[j].lm.why)); S().ab.ev.forEach(e => e.tb = S().t + 30); if (S().ic[j].lm) S().ic[j].lm.tb = S().t + 30; Sim.run(120); assert.equal(A.news().length, 0); assert.equal(S().ic[j].av, 1, 'the cable never came back');
+  let n = 0; for (let h = 0; h < 12; h++) { S().rate = 1; Sim.run(3600); n = Math.max(n, S().ab.ev.length); } assert(n > 0, 'a whole day and nothing happened in eight countries');
+});
+
+test('the local grid: every primary, small substation, turbine and roof adds up to the national one', () => {
+  const L = Sim.local; desk('winter'); Sim.run(900); assert.equal(L.P.length, 4205); const A = L.all(); for (let z = 0; z < 14; z++) { const u = A.z[z].use, d = Sim.loads.zone(z); assert(u > d * .5 && u < d * 1.06, `${Sim.ZN[z][1]}: ${u.toFixed(0)} of ${d.toFixed(0)}`); } assert(Math.abs(L.TOT.rn - 2.17e6) < 2e4, 'solar installations ' + L.TOT.rn); assert(Math.abs(M.roof.reduce((a, b) => a + b, 0) - M.roofCap) < 1); assert(L.TOT.h > 26e6 && L.TOT.h < 29e6); assert(A.hot.every(q => q[1].load < 2.2), 'overloaded: ' + A.hot[0][0].n);
+  const t = L.tinyNear('the wind turbines at Range High School'); assert.equal(t.filter(q => q.n == 'Range High School').length, 2); assert.equal(t[0].kw, 20); assert(/40 kilowatts/.test(L.tinyTalk(t))); const c = ring('dno-5'); assert(/2 wind turbines/.test(tell(c, 'how much are the wind turbines at Range High School making'))); X.hang(c.n, 1);
+  const p = L.P.find(p => p.h > 9000 && L.now(p).use > 8), d0 = S().dem, f = L.strike(p.i, 'a digger', 40, .5); assert(f && f.h > 4000); Sim.run(61); assert(R.dvl < -2, 'nobody went off'); assert(/digger/.test(L.talk(p))); Sim.run(3000); assert(!L.fault(p.i), 'never mended');
+  require('./game/lines132.js'); require('./game/lines33.js'); for (const k of [132, 33]) { const s = LOCALG[k]; assert(/^[A-Za-z0-9_.~-]+$/.test(s) && s.split('.').length > 2500, k + ' kV lines'); }
+});
+
 test('an order by telephone: say it, hear it back, confirm it, and the unit moves', () => {
   desk(); const id = who('Keadby'), i = lit(u => u.n == 'Keadby 2'), c = ring(id); c.p = { ...c.p, how: 'formal' }; let a = tell(c, 'unit 2 down to six hundred please'); assert(c.pend && /Unit 2 to 600 MW/.test(a), a); assert.equal(S().u[i].b, null, 'moved before it was confirmed'); tell(c, 'yes'); assert.equal(Math.round(S().u[i].b), 600); assert(S().ed.some(e => e.i == i && e.k == 'BOAI')); const p0 = S().u[i].p; Sim.run(600); assert(S().u[i].p < p0 - 50, 'the unit did not move');
   tell(c, 'that’s all, bye', 6); assert.equal(c.st, 'over'); const b = ring(id); a = tell(b, 'unit 1 to 50'); assert(/steady is/.test(a), a); a = tell(b, 'unit 1 to 5000'); assert(/tops out/.test(a), a); a = tell(b, 'shut unit 9 down'); assert(/haven’t got/.test(a), a); X.hang(b.n);
@@ -209,7 +260,7 @@ test('hanging up, holding and being ignored all have consequences', () => {
 });
 
 test('another country haggles, and a trade is made at the agreed price', () => {
-  desk('winter', { seed: 4 }); const q = Sim.contacts().find(c => c.k == 'tso' && c.ic.some(j => M.ic[j].cap - S().ic[j].p > 300)), c = ring(q.id); tell(c, 'can you sell me 300 MW?', 22); assert(c.deal, c.tr.map(t => t[1]).join(' | ')); const ask = c.deal.px; tell(c, 'too expensive'); assert(c.deal.px < ask); tell(c, 'deal'); assert(S().ic.some(x => x.tr.some(t => t.mw > 100)), 'no trade');
+  desk('winter', { seed: 4 }); const q = Sim.contacts().find(c => c.k == 'tso' && c.ic.some(j => M.ic[j].cap * S().ic[j].av - S().ic[j].p > 300)), c = ring(q.id); tell(c, 'can you sell me 300 MW?', 22); assert(c.deal, c.tr.map(t => t[1]).join(' | ')); const ask = c.deal.px; tell(c, 'too expensive'); assert(c.deal.px < ask); tell(c, 'deal'); assert(S().ic.some(x => x.tr.some(t => t.mw > 100)), 'no trade');
 });
 
 test('every caller understands every one of their own answers', () => {

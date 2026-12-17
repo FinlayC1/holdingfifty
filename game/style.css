@@ -1,8 +1,8 @@
 /* Interface stays neutral; colour is kept for voltage levels, fuels and alarms, as in a real control room. */
 :root { --num: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif; --txt: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
-body[data-theme=night] { color-scheme: dark; --bg: #070b0e; --panel: #10161b; --up: #1b242b; --ink: #eef3f5; --ink2: #a3b1b9; --ink3: #596871; --rule: #27323a; --sea: #0b1115; --land: #1a2329; --land2: #131a1f; --coast: #43525b; --v400: #6ba6f7; --v275: #c9705f; --v132: #66776d; --dc: #b58fe8; --ok: #41b883; --warn: #f0b429; --crit: #ff5252; --onsig: #0b1115;
+body[data-theme=night] { color-scheme: dark; --bg: #070b0e; --panel: #10161b; --up: #1b242b; --ink: #eef3f5; --ink2: #a3b1b9; --ink3: #596871; --rule: #27323a; --sea: #0b1115; --land: #1a2329; --land2: #131a1f; --coast: #43525b; --v400: #6ba6f7; --v275: #c9705f; --v33: #c29a5b; --v132: #8fa89a; --dc: #b58fe8; --ok: #41b883; --warn: #f0b429; --crit: #ff5252; --onsig: #0b1115;
   --f-nuc: #9887ef; --f-bio: #0aac23; --f-bat: #e24d8b; --f-sol: #d28e05; --f-wat: #00a888; --f-gas: #e76624; --f-wnd: #338ced; --f-imp: #eb6263; --f-coa: #8e8a83; --f-oil: #a8475f; }
-body[data-theme=day] { color-scheme: light; --bg: #cfd6d9; --panel: #f7f9f9; --up: #e3e9eb; --ink: #131b20; --ink2: #4d5b63; --ink3: #93a1a8; --rule: #ccd5d8; --sea: #dbe4e8; --land: #f7f9f7; --land2: #e9eeee; --coast: #8fa0a8; --v400: #1f63c4; --v275: #b4432f; --v132: #7d8f84; --dc: #7a4bb5; --ok: #16794c; --warn: #a86400; --crit: #cc1f1f; --onsig: #fff;
+body[data-theme=day] { color-scheme: light; --bg: #cfd6d9; --panel: #f7f9f9; --up: #e3e9eb; --ink: #131b20; --ink2: #4d5b63; --ink3: #93a1a8; --rule: #ccd5d8; --sea: #dbe4e8; --land: #f7f9f7; --land2: #e9eeee; --coast: #8fa0a8; --v400: #1f63c4; --v275: #b4432f; --v33: #8a6424; --v132: #55685d; --dc: #7a4bb5; --ok: #16794c; --warn: #a86400; --crit: #cc1f1f; --onsig: #fff;
   --f-nuc: #6a4ce2; --f-bio: #008a17; --f-bat: #ee7fac; --f-sol: #f2a600; --f-wat: #00b894; --f-gas: #f47230; --f-wnd: #257de0; --f-imp: #ec4647; --f-coa: #6f6a62; --f-oil: #8f2f4a; }
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; }
@@ -22,7 +22,8 @@ input[type=search], input[type=number], input[type=date], input[type=time], sele
 input[type=range] { accent-color: var(--ink); min-width: 60px; } input[type=checkbox], input[type=radio] { accent-color: var(--ink); }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
 th { position: sticky; top: 0; z-index: 1; background: var(--panel); color: var(--ink2); font-weight: 500; text-align: left; padding: 4px 6px; white-space: nowrap; }
-th button { min-height: 0; padding: 0; background: none; color: inherit; font-weight: inherit; }
+th button { min-height: 0; padding: 0; background: none; color: inherit; font-weight: inherit; } th[aria-sort=ascending] button::after { content: ' ▲'; } th[aria-sort=descending] button::after { content: ' ▼'; } th select { display: block; margin-top: 3px; min-height: 24px; max-width: 130px; padding: 1px 4px; font-size: 12px; } th:has(select) ~ th { vertical-align: bottom; }
+.stv .tw, .unv .flt + .scr { overflow: visible; } /* so the headings stay in view as the list scrolls */
 td { padding: 4px 6px; border-top: 1px solid var(--rule); vertical-align: middle; }
 .n { text-align: right; font-family: var(--num); font-variant-numeric: tabular-nums; white-space: nowrap; } td.act { white-space: nowrap; text-align: right; } td.act button { padding: 3px 8px; min-height: 26px; }
 b, strong, h1, h2, h3 { font-weight: 600; }
