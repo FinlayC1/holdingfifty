@@ -26,15 +26,6 @@ Nothing balances itself. Demand moves, the market's plan is never quite right, a
 
 Callers speak aloud in your browser's own voices; mute them on the call or in Settings. Phones ring, engage and answer with the tones of the country you are calling. Settings also has free conversation using Chrome's own language model, which runs on your computer (desktop Chrome 148 or newer), and a switch for the lighter calls and stories.
 
-## Reasons to come back
-
-- **A shift of the day**, three hours long and the same for everyone, with a result you can copy and a run to keep going.
-- **Jobs on each shift**: test a line, return a circuit early, correct the clocks, plan a pickup.
-- **Eight stories** that carry on from shift to shift, if you switch the lighter calls on.
-- **Three goals** for each shift, and 35 awards.
-- **A career.** Experience earns you a chance at promotion. An authorisation panel decides, over the telephone.
-- **The morning paper**, which has its own view of how your night went.
-
 ## What is in it
 
 - **The real wall.** Expert and Wall show the diagram from the Electricity National Control Centre, traced from a published photograph: 510 substations and 1,086 circuits, each following the route it takes on the real wall, in the real colours. Around it sit the panels the real wall carries, fed by the simulation. Click a panel to enlarge it, click a line or substation for its readings, and open "How to read the wall" for a key.
