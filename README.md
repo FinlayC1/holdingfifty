@@ -8,7 +8,7 @@ A browser game about running Great Britain's electricity control room. Order pow
 
 **[Play it in your browser](https://finlayc1.github.io/nesosimulator/)**, or download the folder and open `game/index.html`. There is nothing to install or build. Everything runs offline except one optional button, "Use live conditions", which reads public figures from Elexon.
 
-Start with **First shift**, which has a coach. Space starts and pauses the clock. Keys 1 to 5 set the speed. V changes the layout. R answers the telephone, H puts a call on hold, and T jumps to the text box.
+Start with **First shift**, which has a coach. Seven short **lessons** then teach the harder parts: inertia, voltage, reserve, full lines, cables abroad, the local grid and starting from nothing. Space starts and pauses the clock. Keys 1 to 5 set the speed. V changes the layout, and W shows only the wall. R answers the telephone, H puts a call on hold, and T jumps to the text box.
 
 ## Running the desk
 
@@ -19,16 +19,21 @@ Nothing balances itself. Demand moves, the market's plan is never quite right, a
 - **Some things need a voice.** Emergency instructions and cutting customers off cannot be done by text.
 - **Move the cables.** Click one to see which way it is running, what is booked next and the prices at both ends. Set a level, a start and an end, and book it. Or ring the other side: "keep it at 1,390 until nine", "what time do we reach zero?" They quote a price, and you can haggle.
 - **They can say no.** Units have minimum run times, broken parts and empty lakes. Neighbouring countries have their own shortages.
-- **They ring you, too.** Stations, the fire service, the press, the weather forecaster. Ask them anything about it before you decide. Tell them to wait an hour, offer a figure in between, or change your mind before you hang up. What they tell you is true of the grid: a line with a fire under it stays dead, and a substation with a drone over it cannot be switched, until it is clear.
+- **They ring you, too.** Stations, the fire service, the press, the weather forecaster. Ask them anything about it before you decide: which unit, how much you would lose, since when, whether the others are all right. Tell them to wait an hour, offer a figure in between, or change your mind before you hang up. What they tell you is true of the grid: a line with a fire under it stays dead, and a substation with a drone over it cannot be switched, until it is clear.
 - **Ask anybody anything about their job.** A station can answer for every figure on its page. The owners of the lines can tell you what happens if one is lost, switch a reactor in, or stand a compensator down. A neighbour can tell you its frequency, its inertia, which reactors are off and why it cannot send more. Typing a message works the same way as talking.
+- **Everything that is out has a reason.** A boiler tube leak, a jammed fuel belt, a survey boat waiting for the swell to drop. Whoever you ask gives the same one, with what is being done and when it should be back. Some stations can be talked into a night shift to get it back sooner, at a price.
+- **Reserve, and giving it back.** Quick reserve is all there a minute after you call it, slow reserve in fifteen. Use it to catch a trip, put something slower in its place, then stand it down so it is ready for the next one.
+- **Intertrips.** Arm one and chosen wind farms will be cut off in a seventh of a second if a line across the boundary trips, so more wind can flow until then.
 - **Two assistants sit beside you.** They tell you when frequency is drifting. Ask for 300 up or down and they find it. In Settings you can let them act by themselves.
+- **Click any name.** Stations, units, lines, substations, cables, boundaries, towns, companies, people and telephone numbers open or ring from wherever they are mentioned: an alarm, a message, the log, or the middle of a conversation.
 - **Pointers.** On the Simple layout only, a short hint says what is going wrong, never what to press. Turn it off in Settings.
+- **“Didn’t make sense.”** If somebody talks nonsense, press that under the conversation. It copies what was said and what was really going on, without your name, ready to paste into an issue. Nothing is sent anywhere by itself.
 
 Callers speak aloud in your browser's own voices; mute them on the call or in Settings. Phones ring, engage and answer with the tones of the country you are calling. Settings also has free conversation using Chrome's own language model, which runs on your computer (desktop Chrome 148 or newer), and a switch for the lighter calls and stories.
 
 ## What is in it
 
-- **The real wall.** Expert and Wall show the diagram from the Electricity National Control Centre, traced from a published photograph: 510 substations and 1,086 circuits, each following the route it takes on the real wall, in the real colours. Around it sit the panels the real wall carries, fed by the simulation. Click a panel to enlarge it, click a line or substation for its readings, and open "How to read the wall" for a key.
+- **The real wall.** Expert, and the wall display in the top corner of every layout, show the diagram from the Electricity National Control Centre, traced from a published photograph: 510 substations and 1,086 circuits, each following the route it takes on the real wall, in the real colours. Around it sit the panels the real wall carries, fed by the simulation. Click a panel to enlarge it, click a line or substation for its readings, and open "How to read the wall" for a key.
 - **Every mapped source.** 3,922 entries: 507 larger units and 3,415 smaller sites, covering wind, solar, gas, nuclear, hydro, pumped storage, batteries, biomass, biogas, energy from waste, tidal, geothermal and hydrogen. 432 of them are still being built and 10 are in long-term outage. Below those, 2.17 million solar installations, 3,097 small wind turbines on farms and schools, and 246 small water turbines are placed on the local grid.
 - **A page for every station.** Each unit on its own, what it is making and plans to make, what should be available over the next two days, its prices, which towns its power is reaching and along which lines, and who to ring. It opens from the map, the telephone, the tables and the dispatch screen.
 - **A demand model in ten parts.** Homes, heating, cars, shops and offices, industry, public buildings, data centres, railways, farms and losses, placed at every substation. Television pickups, breakdowns, sudden cloud and power cuts change it where they happen.
@@ -38,12 +43,14 @@ Callers speak aloud in your browser's own voices; mute them on the call or in Se
 - **Voltage you can work.** 281 reactors and capacitors, switched one at a time at the substations that have them. Lines make more as voltage rises and eat more as it falls, and a station that runs harder has less left to help.
 - **Weather that moves.** Depressions, fronts, rain and cloud cross the map, and every wind farm makes what the wind at its own hub allows. Storms shut turbines down.
 - **The real network.** 640 nodes and 1,331 circuits from NESO's 2025/26 transmission model, 21 monitored boundaries, the HVDC links inside Britain and ten interconnectors.
-- **The local grid, down to the green box at the end of the road.** 4,205 real primary substations with their published peak demand and capacity, 27 million homes, about 342,000 small substations, and the 20 and 11 kV lines between them. Zoom in on the map to see 14,200 km of 132 kV and 32,700 km of 33 and 66 kV on their real routes, and click a primary to see what it carries. Local faults put homes off, more of them in a gale, and the local network companies can tell you about any of it.
+- **The local grid, down to the green box at the end of the road.** 4,205 real primary substations with their published peak demand and capacity, 27 million homes, about 342,000 small substations, and the 20 and 11 kV lines between them. Zoom in on the map to see 14,200 km of 132 kV and 32,700 km of 33 and 66 kV on their real routes, and click a line or a primary to see whose it is and what it carries. Local faults put homes off, more of them in a gale, and the local network companies can tell you about any of it.
 - **Every town of about 20,000 people or more.** 562 places, on the Simple and Engineer maps and in a searchable list. Each shows its population, its demand now and for the next 24 hours, what is using it, and the stations and lines its power is coming through, traced on the live flows.
 - **People to talk to.** More than 370 contacts: every station with a control room, the neighbouring system operators, the network companies and the desks in the room. Each has a few people who take turns on shift, with their own manner, hobbies and memory.
 - **Real dispatch commands.** A console that sends bid-offer acceptances, MVAr and voltage instructions in the published EDL message format, with 35 typed commands. `HELP` lists them.
-- **20 scenarios.** 13 replay a real date on the grid of that day, from July 1990 to November 2026: the stations open then, their metered or notified output, the demand, the cable flows, and the wind, sun and temperature of the day. There is also a career, a build-your-own shift, random faults, storms, calm spells, demand disconnection and full blackout restoration.
-- **Four layouts.** Simple, Engineer, Expert (the wall above a desk of four monitors) and Wall.
+- **Beside the real control room.** The shift report sets your figures next to the ones NESO published about itself for October 2026: cost, forecast errors, how often something cheaper was skipped, and frequency and voltage outside limits. Below that are the moments that mattered most: what happened, why, and what you had ready and did not use.
+- **25 scenarios.** 13 replay a real date on the grid of that day, from July 1990 to November 2026: the stations open then, their metered or notified output, the demand, the cable flows, and the wind, sun and temperature of the day. Five are built round the harder problems: a grid with almost no inertia, a night when voltage will not stay down, a gale that takes out the country lanes, an evening when every neighbour is short, and one modelled on 6 November 2026. There is also a career, a build-your-own shift, random faults, storms, calm spells, demand disconnection and full blackout restoration.
+- **Three layouts, each harder than the last.** Simple is for fun and for anyone new. Engineer is a good middle, with every tool and no coach. Expert is the real thing: the wall above a desk of four monitors. Any of them can switch to a full-size wall with only the telephone. The telephone folds away when you want the room.
+- **Music that listens.** Slow lo-fi while things are calm, which tightens into something harder as alarms and frequency get worse, then eases off again. It is made up note by note in the browser, so there is nothing to download. Turn it off with the ♪ button, or set how loud it is in Settings.
 
 ## Where the historic grids come from
 
@@ -61,6 +68,8 @@ Callers speak aloud in your browser's own voices; mute them on the call or in Se
 - Plant prices and start times are estimates where no public figure exists. The compensators and their inertia come from NESO's published tender results; whether every one of the newer sites is running yet is assumed. The inertia carried by each use of power is an estimate, fitted to the national average the game already used.
 - The regions swing against each other as fourteen lumps, not as single machines. Inertia on the Continent and all voltages abroad are estimates, and so is what goes wrong there.
 - Boundary limits on past dates are estimates, never set below the flow metered at the start.
+- Reserve volumes are NESO's published figures. Which units hold it, the prices of balancing and slow reserve, and which wind farms in East Anglia have an intertrip are estimates. At the Scottish border they are the ones that won the contracts, at their average fees. So are the causes of breakdowns and how long they take.
+- The skip rate here compares each minute's orders with the cheapest plant that could have moved then. NESO's own method has more exceptions.
 - Everyone you speak to is invented, and every telephone number is from the ranges [Ofcom reserves for drama](https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbers-for-drama), so none can ring a real person. The names of the desks are real.
 - The network, voltage and planning desks are run by colleagues unless you take them. They never balance the system for you.
 - Local schemes that trim wind and hydro behind thin 132 kV lines are treated alike. The real ones each have their own list.
@@ -78,7 +87,7 @@ Callers speak aloud in your browser's own voices; mute them on the call or in Se
 node test.js
 ```
 
-60 checks: the load flow, a 24-hour automatic run, a large trip, saving, blackout restoration, every scenario and action, the 2019 event, the metered starting mixes, opening and closing dates, voltage, towns, the wall against the network, dispatch message layout, every question you can ask in three different years, the telephone numbers, what typed speech means, orders by telephone, wrong read-backs, more than 1,100 plain questions, what a station refuses and for how long, 300 ways of giving and correcting an order, 75 ways of booking a cable, every question a caller might be asked, holding and hanging up, haggling, whether frequency drifts when left alone, every caller and story, and whether ringing people beats sitting still.
+75 checks: the load flow, a 24-hour automatic run, a large trip, saving, blackout restoration, every scenario and action, the 2019 event, the metered starting mixes, opening and closing dates, voltage, towns, the wall against the network, dispatch message layout, every question you can ask in three different years, the telephone numbers, what typed speech means, orders by telephone, wrong read-backs, more than 1,100 plain questions, what a station refuses and for how long, 300 ways of giving and correcting an order, 75 ways of booking a cable, every question a caller might be asked, holding and hanging up, haggling, whether frequency drifts when left alone, every caller and story, and whether ringing people beats sitting still.
 
 ## Files
 
@@ -88,6 +97,9 @@ node test.js
 | `game/eras.js` | Closed stations and the 13 historic dates |
 | `game/towns.js` | Towns, their demand and their supply |
 | `game/wall.js` | The wall diagram |
+| `game/wires.js` | What each 132 and 33 kV line is called, who runs it and about how much it carries |
+| `game/mention.js` | Finds every name in the text so it can be clicked |
+| `game/music.js` | The background music |
 | `game/sim.js` | Physics, market, weather, control desks |
 | `game/demand.js` | Who uses power, where and when |
 | `game/strength.js` | Inertia, system strength, voltage dips, reactors and compensators |
@@ -95,6 +107,8 @@ node test.js
 | `game/lines132.js`, `game/lines33.js` | 132 and 33 kV routes, loaded when you zoom in |
 | `game/abroad.js` | The neighbouring countries' grids |
 | `game/dispatch.js` | Electronic orders, replies and refusals |
+| `game/faults.js` | Why anything is out, and what callers can say about what they rang for |
+| `game/ops.js` | Reserve, intertrips, the scorecard and the debrief |
 | `game/jobs.js` | Jobs to do during a shift |
 | `game/events.js` | Scenarios, faults, phone calls |
 | `game/comms.js` | Messages, dispatch format, command line |
@@ -116,6 +130,8 @@ node test.js
 | `game/mind.js` | Optional language model: what did you mean, and free chat |
 | `game/phone.js` | Numbers, lines and conversations |
 | `game/career.js` | Goals, shift of the day, awards, the paper |
+| `game/lessons.js` | The seven lessons |
+| `game/odd.js` | The text copied by “Didn’t make sense” |
 | `game/map.js` | Maps, wall drawing and charts |
 | `game/ui.js` | Panels, layouts, menus |
 | `game/station.js` | The page for each station and the list of them |
@@ -142,6 +158,7 @@ node test.js
 - Primary substations: Zhou, Essayeh and Morstyn, [Great Britain Primary Substation Datasets](https://zenodo.org/records/10866260), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), from the six network companies. Names are tidied, and each is tied to the nearest matching supply point.
 - Solar installations: DESNZ, [Solar photovoltaics deployment](https://www.gov.uk/government/statistics/solar-photovoltaics-deployment), November 2026. Open Government Licence v3.0.
 - Inertia: NESO, [Frequency Risk and Control Report 2025](https://www.neso.energy/document/360881/download) and its [supplement](https://www.neso.energy/document/379676/download). Compensators: NESO's stability tender results, phases [1](https://www.neso.energy/document/162081/download), [2](https://www.neso.energy/document/248466/download) and [3](https://www.neso.energy/document/356586/download).
+- Reserve: NESO's [Slow Reserve webinar](https://www.neso.energy/document/377886/download), [Quick Reserve phase 2](https://www.neso.energy/document/359531/download) and [Quick Reserve](https://www.neso.energy/industry-information/balancing-services/reserve-services/quick-reserve). Intertrips: [the contracts at the Scottish border](https://www.neso.energy/document/247836/download) and [NESO's specification](https://www.neso.energy/document/292751/download). Scorecard: [NESO's report for October 2026](https://www.neso.energy/document/390556/download). 6 November 2026: [Watt-Logic](https://watt-logic.com/2026/11/07/was-neso-panic-buying-spare-capacity-on-6-november-2026/).
 - Abroad: [minimum inertia in the Nordic system](https://www.fingrid.fi/globalassets/dokumentit/fi/tiedotteet/2025---requirements-for-minimum-inertia-in-the-nordic-power-system.pdf), [Irish operating limits](https://www.sem-o.com/sites/semo/files/2026-08/Wk36_2026_Weekly_Operational_Constraints_Update.pdf), [North Sea Link's 1,100 MW limit](https://www.no2nuclearpower.org.uk/news/electricity-supplies-12-12-26/), [how Spain lost its voltage](https://www.powermag.com/anatomy-of-a-blackout-findings-from-the-spain-portugal-grid-collapse-final-report/).
 - Coastline: Natural Earth, public domain.
 - Station data: [PyPSA-GB](https://github.com/andrewlyden/PyPSA-GB), copyright (c) 2022 Andrew Lyden, [MIT licence](https://github.com/andrewlyden/PyPSA-GB/blob/master/LICENSE).
