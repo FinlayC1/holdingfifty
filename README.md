@@ -1,4 +1,4 @@
-<h1 align="center"><a href="https://finlayc1.github.io/nesosimulator/"><img src=".github/images/hero.png" alt="Holding Fifty. You are on shift in the room that keeps Great Britain’s lights on. Play in your browser." width="100%"></a></h1>
+<h1 align="center"><a href="https://finlayc1.github.io/holdingfifty/"><img src=".github/images/hero.png" alt="Holding Fifty. You are on shift in the room that keeps Great Britain’s lights on. Play in your browser." width="100%"></a></h1>
 
 A browser game about running Great Britain's electricity control room. Order power stations up and down by screen or by telephone, keep frequency at 50 Hz, and keep the lights on.
 
@@ -8,7 +8,7 @@ A browser game about running Great Britain's electricity control room. Order pow
 
 ## Play
 
-**[Play it in your browser](https://finlayc1.github.io/nesosimulator/)**, or download the folder and open `game/index.html`. There is nothing to install or build. Everything runs offline except one optional button, "Use live conditions", which reads public figures from Elexon.
+**[Play it in your browser](https://finlayc1.github.io/holdingfifty/)**, or download the folder and open `game/index.html`. There is nothing to install or build. Everything runs offline except one optional button, "Use live conditions", which reads public figures from Elexon.
 
 Start with **First shift**, which has a coach. Seven short **lessons** then teach the harder parts: inertia, voltage, reserve, full lines, cables abroad, the local grid and starting from nothing.
 
