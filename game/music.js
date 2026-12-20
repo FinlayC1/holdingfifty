@@ -103,7 +103,7 @@ function make(ac, out) {
     n++; return d; };
   return { step, master, now: () => ({ n, tense: !!dark, dark: dark == 2, song: song.n, section: form[sec][0] }) }; }
 let E = null, next = 0, T = 0, want = 0, vol = 0, was = 0, B = 0;
-const run = () => { const ac = E.ac, t = ac.currentTime, dt = min(1, t - was); was = t; /* up quickly, down slowly */ T += (want - T) * (1 - exp(-dt / (want > T ? .35 : 9))); E.master.gain.setTargetAtTime(vol, t, vol ? .5 : .25); if (ac.state != 'running' || vol < .001 && E.master.gain.value < .002) { next = 0; return; } if (next < t) next = t + .08; while (next < t + .7) next += E.step(next, T, B); };
+const run = () => { const ac = E.ac, t = ac.currentTime, dt = min(1, t - was); was = t; /* up quickly, down slowly */ T += (want - T) * (1 - exp(-dt / (want > T ? .35 : 9))); E.master.gain.setTargetAtTime(vol, t, vol ? .5 : .25); if (ac.state != 'running' || vol < .001 && E.master.gain.value < .002) { next = 0; return; } if (next < t) next = t + .08; while (next < t + (globalThis.document?.hidden ? 2.4 : .7)) next += E.step(next, T, B); }; /* a hidden tab may only be woken once a second, so the music is written further ahead there */
 /* go(audio context, how loud 0 to 1, how much trouble 0 to 1): call it as often as you like */
 /* b: how much of the country is still dark, when there has been a blackout */
 globalThis.Music = { make, go(ac, v, w, b) { vol = v > 0 ? v ** 1.2 : 0; want = max(0, min(1, w || 0)); B = max(0, min(1, b || 0)); if (!E) { if (!vol || !ac) return; E = make(ac, ac.destination); E.ac = ac; was = ac.currentTime; setInterval(run, 110); } }, get T() { return T; }, get song() { return E?.now().song; } };

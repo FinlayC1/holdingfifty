@@ -364,6 +364,13 @@ test('a station that has refused can say when, why, how much and no, however it 
   for (const t of ['why not', 'what is stopping you', 'what are they doing in there']) { const [a] = ask(/two people working/, t); assert(/permit|inside|people|working/i.test(a), t + ': ' + a); }
   { const [a, , u] = ask(/cooling fan/, 'fine, stay where you are'); assert(/stays where it is/.test(a), a); assert.equal(u.b, null, 'told to stay, and moved'); } { const [a] = ask(/two people working/, 'just move it'); assert(/can’t/.test(a), a); } });
 
+test('“max output” and “all” at quick plant mean every unit that is ready; at slow plant, the ones running', () => {
+  const set = (re, on) => { desk('winter'); for (const i of M.u.map((m, i) => i).filter(i => /^Ffestiniog 4$/.test(M.u[i].n))) Object.assign(S().u[i], { st: 3, tb: 9e12, p: 0, b: null }); const U = M.u.map((m, i) => i).filter(i => re.test(M.u[i].n)); U.forEach((i, k) => Object.assign(S().u[i], on(k) ? { st: 2, p: 20, b: null, ton: -1e9, e: (M.u[i].em || 0) * .9 } : { st: 0, p: 0, b: null, tof: -1e9, e: (M.u[i].em || 0) * .9 })); return U; };
+  const said = (id, ...L) => { const c = ring(id); let a = ''; for (const t of L) a = tell(c, t); X.hang(c.n, 1); return a; };
+  for (const t of ['max output please', '90 from all', 'all to 90', 'all three to 90']) { const U = set(/^Ffestiniog [1-3]$/, k => !k); { const a = said(who('Ffestiniog'), t); assert(/all three units to 90/i.test(a), t + ': ' + a); } }
+  set(/^Ffestiniog [1-3]$/, k => !k); assert(/all three units to 50/i.test(said(who('Ffestiniog'), 'unit 1 to 50', 'no, all of them')), 'no, all of them');
+  const P = set(/^Pembroke/, k => k < 2), a = said(who('Pembroke'), 'max output please'); assert(/units? \d+ to \d+ MW and unit \d+ to \d+ MW, so/i.test(a) && !/three|four|five/.test(a), 'a cold gas unit was started for max: ' + a); });
+
 test('planning twice at the same moment changes nothing: the other desks’ work is not done again every half hour', () => {
   desk('gale', { rate: 0 }); Sim.run(5400); const t = Math.floor(S().t / 1800) * 1800 + 60; const sum = () => M.disp.concat(M.sto).reduce((a, i) => a + Sim.fpn(i, S().t), 0); while (S().t % 1800 != 60) Sim.run(1); Sim.plan(); const a = sum(); Sim.plan(); Sim.plan(); const b = sum(); assert(Math.abs(a - b) < 400, `${a.toFixed(0)} MW became ${b.toFixed(0)}`);
 });
