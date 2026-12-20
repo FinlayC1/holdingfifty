@@ -1,18 +1,42 @@
-# Holding Fifty
+<h1 align="center"><a href="https://finlayc1.github.io/nesosimulator/"><img src=".github/images/hero.png" alt="Holding Fifty. You are on shift in the room that keeps Great Britain’s lights on. Play in your browser." width="100%"></a></h1>
 
 A browser game about running Great Britain's electricity control room. Order power stations up and down by screen or by telephone, keep frequency at 50 Hz, and keep the lights on.
 
 **Unofficial simulation. Not made, endorsed or checked by NESO, National Grid, Elexon or any company named in it. Not for operational or training use.**
 
+<p align="center"><img src=".github/images/numbers.png" alt="3,922 power sources, 1,331 circuits, 562 towns, more than 370 people to ring, 25 shifts and 50 hertz" width="100%"></p>
+
 ## Play
 
 **[Play it in your browser](https://finlayc1.github.io/nesosimulator/)**, or download the folder and open `game/index.html`. There is nothing to install or build. Everything runs offline except one optional button, "Use live conditions", which reads public figures from Elexon.
 
-Start with **First shift**, which has a coach. Seven short **lessons** then teach the harder parts: inertia, voltage, reserve, full lines, cables abroad, the local grid and starting from nothing. Space starts and pauses the clock. Keys 1 to 5 set the speed. V changes the layout, and W shows only the wall. R answers the telephone, H puts a call on hold, and T jumps to the text box.
+Start with **First shift**, which has a coach. Seven short **lessons** then teach the harder parts: inertia, voltage, reserve, full lines, cables abroad, the local grid and starting from nothing.
+
+| Key | Does |
+|---|---|
+| <kbd>Space</kbd> | Start and pause the clock |
+| <kbd>1</kbd> to <kbd>5</kbd> | Set the speed |
+| <kbd>V</kbd> | Change the layout |
+| <kbd>W</kbd> | Show only the wall |
+| <kbd>R</kbd> | Answer the telephone |
+| <kbd>H</kbd> | Put a call on hold |
+| <kbd>T</kbd> | Jump to the text box |
+
+<p align="center"><img src=".github/images/north.png" alt="" width="100%"></p>
 
 ## Running the desk
 
 Nothing balances itself. Demand moves, the market's plan is never quite right, and frequency drifts until you do something about it.
+
+- **Send orders by screen, or ring and talk.** They read it back and you confirm. They can also say no.
+- **Move the cables.** Book power in from abroad, send it out, and haggle over the price.
+- **They ring you, too.** Stations, the fire service, the press, the weather forecaster. Ask them anything before you decide.
+- **Keep something in hand.** Reserve for a trip, and intertrips so more wind can flow.
+- **Click any name** to open it or ring it.
+
+<details>
+<summary><b>Everything you can do at the desk</b></summary>
+<br>
 
 - **Send it from the screen.** The Dispatch screen shows what would cover the gap, cheapest first. Change the amount, leave a station out, and send. It is a request: nothing moves until the station accepts, and it can refuse. When it refuses, it rings and says why, and that limit then holds for the screens, the telephone, the optimiser and the plan until it is put right.
 - **Or ring them.** "1 and 2 down to 350 and 3 off at nine." "No, 500 less from the station." "Sorry, yes, that was right." "What have you got spare?" Type it, or press the microphone and speak. They read it back and you confirm. Sometimes they mishear.
@@ -31,7 +55,27 @@ Nothing balances itself. Demand moves, the market's plan is never quite right, a
 
 Callers speak aloud in your browser's own voices; mute them on the call or in Settings. Phones ring, engage and answer with the tones of the country you are calling. Settings also has free conversation using Chrome's own language model, which runs on your computer (desktop Chrome 148 or newer), and a switch for the lighter calls and stories.
 
+</details>
+
+<p align="center"><img src=".github/images/middle.png" alt="" width="100%"></p>
+
 ## What is in it
+
+<table>
+<tr><td width="24%"><b>The real wall</b></td><td>The control room’s own diagram: 510 substations and 1,086 circuits, in the real layout and colours</td></tr>
+<tr><td width="24%"><b>Every power source</b></td><td>Wind, solar, gas, nuclear, hydro, storage, batteries, biomass and more, each where it really is</td></tr>
+<tr><td width="24%"><b>The real network</b></td><td>21 watched boundaries, the links inside Britain and ten cables abroad</td></tr>
+<tr><td width="24%"><b>The local grid</b></td><td>4,205 primary substations and 27 million homes, down to the solar panels on the roofs</td></tr>
+<tr><td width="24%"><b>Seven neighbours</b></td><td>Each with its own demand, stations, weather and bad days</td></tr>
+<tr><td width="24%"><b>Moving weather</b></td><td>Fronts, gales and dead calm. Every wind farm makes what its own wind allows</td></tr>
+<tr><td width="24%"><b>Real days</b></td><td>13 shifts replay a real date, from July 1990 to November 2026</td></tr>
+<tr><td width="24%"><b>Three layouts</b></td><td>Simple for fun, Engineer in the middle, and Expert: the wall above a desk of four monitors</td></tr>
+<tr><td width="24%"><b>Music that listens</b></td><td>Slow and easy while you hold 50 hertz, and darker when you do not</td></tr>
+</table>
+
+<details>
+<summary><b>All of it, in detail</b></summary>
+<br>
 
 - **The real wall.** Expert, and the wall display in the top corner of every layout, show the diagram from the Electricity National Control Centre, traced from a published photograph: 510 substations and 1,086 circuits, each following the route it takes on the real wall, in the real colours. Around it sit the panels the real wall carries, fed by the simulation. Click a panel to enlarge it, click a line or substation for its readings, and open "How to read the wall" for a key.
 - **Every mapped source.** 3,922 entries: 507 larger units and 3,415 smaller sites, covering wind, solar, gas, nuclear, hydro, pumped storage, batteries, biomass, biogas, energy from waste, tidal, geothermal and hydrogen. 432 of them are still being built and 10 are in long-term outage. Below those, 2.17 million solar installations, 3,097 small wind turbines on farms and schools, and 246 small water turbines are placed on the local grid.
@@ -52,13 +96,23 @@ Callers speak aloud in your browser's own voices; mute them on the call or in Se
 - **Three layouts, each harder than the last.** Simple is for fun and for anyone new. Engineer is a good middle, with every tool and no coach. Expert is the real thing: the wall above a desk of four monitors. Any of them can switch to a full-size wall with only the telephone. The telephone folds away when you want the room.
 - **Music that listens.** Six slow lo-fi songs for a quiet shift, each with its own key, tempo, instruments and tune, an intro, two sections and an ending. As alarms and frequency get worse the song tightens, and in a real crisis it hands over, with a fill and a swell, to one of three dark pieces that get heavier the worse it gets. A blackout has a piece of its own that lifts as homes come back and resolves when they are all on. It is made up note by note in the browser, so there is nothing to download. Turn it off with the ♪ button, or set how loud it is in Settings.
 
-## Where the historic grids come from
+</details>
+
+## How real is it
+
+<details>
+<summary><b>Where the historic grids come from</b></summary>
+<br>
 
 - From 2018 on, each station starts at its metered output (or notified level where metering is not published) and follows the schedule it really notified. National demand, embedded wind and solar, cable flows and prices are the published half-hourly figures. The starting mix is checked against the metered totals by the test suite.
 - The July 1990 evening is an estimate. No unit-level record is public, so the fleet is the real one, placed in cost order, and sized to the fuel shares given in Parliament that year.
 - 9 August 2019 was checked against the official report: with the response held that day, the same sequence of losses takes frequency to 48.8 Hz and disconnects one stage of demand. With today's holding it does not.
 
-## What is simplified
+</details>
+
+<details>
+<summary><b>What is simplified</b></summary>
+<br>
 
 - Power flow is a DC load flow. Voltage is solved at every substation with a faster method than a full AC study.
 - A town's demand is worked out from its population, region, temperature, hour and what is known to be there. Yearly totals for each use come within one percentage point of DUKES. How each use is spread over the day, and over the map, is an estimate. Nobody publishes metered demand for each town.
@@ -81,15 +135,29 @@ Callers speak aloud in your browser's own voices; mute them on the call or in Se
 - Small substations are mapped almost completely in South Wales, the South West and the West Midlands. Elsewhere their number is worked out from homes and kilometres of line. Many 33 kV cables under towns are not mapped, so the map shows gaps there, and only about a third of primaries can be traced to the station that feeds them.
 - Northern Ireland's sites and towns are on the map but not in the power flow, because SONI runs that grid.
 
-## Test
+</details>
+
+<p align="center"><img src=".github/images/south.png" alt="" width="100%"></p>
+
+## For developers
+
+Plain files, no build and nothing to install. To run the tests:
 
 ```
 node test.js
 ```
 
+<details>
+<summary><b>What the 79 checks cover</b></summary>
+<br>
+
 79 checks: the load flow, a 24-hour automatic run, a large trip, saving, blackout restoration, every scenario and action, the 2019 event, the metered starting mixes, opening and closing dates, voltage, towns, the wall against the network, dispatch message layout, every question you can ask in three different years, the telephone numbers, what typed speech means, orders by telephone, wrong read-backs, more than 1,100 plain questions, what a station refuses and for how long, 300 ways of giving and correcting an order, 75 ways of booking a cable, every question a caller might be asked, holding and hanging up, haggling, whether frequency drifts when left alone, every caller and story, and whether ringing people beats sitting still.
 
-## Files
+</details>
+
+<details>
+<summary><b>What each file holds</b></summary>
+<br>
 
 | File | Holds |
 |---|---|
@@ -140,7 +208,15 @@ node test.js
 | `game/room.js` | The wall panels, the desk, console, messages and towns |
 | `game/handset.js` | The telephone on screen, tones, voices, microphone |
 
+</details>
+
 ## Sources and licences
+
+Built on public data from NESO, Elexon, the network companies, DESNZ, the ONS and © OpenStreetMap contributors, under the licences listed here.
+
+<details>
+<summary><b>Every source, with its licence</b></summary>
+<br>
 
 - Renewable Energy Planning Database and DUKES: public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 - Town populations: 2021 Census, [ONS](https://www.ons.gov.uk/) and [NISRA](https://www.nisra.gov.uk/), and mid-2020 settlement estimates, [National Records of Scotland](https://www.nrscotland.gov.uk/). Open Government Licence v3.0.
@@ -162,3 +238,5 @@ node test.js
 - Abroad: [minimum inertia in the Nordic system](https://www.fingrid.fi/globalassets/dokumentit/fi/tiedotteet/2025---requirements-for-minimum-inertia-in-the-nordic-power-system.pdf), [Irish operating limits](https://www.sem-o.com/sites/semo/files/2026-08/Wk36_2026_Weekly_Operational_Constraints_Update.pdf), [North Sea Link's 1,100 MW limit](https://www.no2nuclearpower.org.uk/news/electricity-supplies-12-12-26/), [how Spain lost its voltage](https://www.powermag.com/anatomy-of-a-blackout-findings-from-the-spain-portugal-grid-collapse-final-report/).
 - Coastline: Natural Earth, public domain.
 - Station data: [PyPSA-GB](https://github.com/andrewlyden/PyPSA-GB), copyright (c) 2022 Andrew Lyden, [MIT licence](https://github.com/andrewlyden/PyPSA-GB/blob/master/LICENSE).
+
+</details>
