@@ -87,7 +87,7 @@ Callers speak aloud in your browser's own voices; mute them on the call or in Se
 node test.js
 ```
 
-77 checks: the load flow, a 24-hour automatic run, a large trip, saving, blackout restoration, every scenario and action, the 2019 event, the metered starting mixes, opening and closing dates, voltage, towns, the wall against the network, dispatch message layout, every question you can ask in three different years, the telephone numbers, what typed speech means, orders by telephone, wrong read-backs, more than 1,100 plain questions, what a station refuses and for how long, 300 ways of giving and correcting an order, 75 ways of booking a cable, every question a caller might be asked, holding and hanging up, haggling, whether frequency drifts when left alone, every caller and story, and whether ringing people beats sitting still.
+79 checks: the load flow, a 24-hour automatic run, a large trip, saving, blackout restoration, every scenario and action, the 2019 event, the metered starting mixes, opening and closing dates, voltage, towns, the wall against the network, dispatch message layout, every question you can ask in three different years, the telephone numbers, what typed speech means, orders by telephone, wrong read-backs, more than 1,100 plain questions, what a station refuses and for how long, 300 ways of giving and correcting an order, 75 ways of booking a cable, every question a caller might be asked, holding and hanging up, haggling, whether frequency drifts when left alone, every caller and story, and whether ringing people beats sitting still.
 
 ## Files
 
