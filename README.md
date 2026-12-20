@@ -53,7 +53,7 @@ Nothing balances itself. Demand moves, the market's plan is never quite right, a
 - **Pointers.** On the Simple layout only, a short hint says what is going wrong, never what to press. Turn it off in Settings.
 - **“Didn’t make sense.”** If somebody talks nonsense, press that under the conversation. It copies what was said and what was really going on, without your name, ready to paste into an issue. Nothing is sent anywhere by itself.
 
-Callers speak aloud in your browser's own voices; mute them on the call or in Settings. Phones ring, engage and answer with the tones of the country you are calling. Settings also has free conversation using Chrome's own language model, which runs on your computer (desktop Chrome 148 or newer), and a switch for the lighter calls and stories.
+Callers speak aloud in your browser's own voices; mute them on the call or in Settings. Phones ring, engage and answer with the tones of the country you are calling. Settings also has a switch for the lighter calls and stories.
 
 </details>
 
@@ -128,7 +128,7 @@ Callers speak aloud in your browser's own voices; mute them on the call or in Se
 - The network, voltage and planning desks are run by colleagues unless you take them. They never balance the system for you.
 - Local schemes that trim wind and hydro behind thin 132 kV lines are treated alike. The real ones each have their own list.
 - Station sizes are the most each unit had declared to the market by 15 December 2026, which for wind farms still being tested is less than the finished size.
-- Conversations follow written rules, so some sentences will still miss. When one does, the person looks through everything that is going on for a true answer before giving up. An optional language model on your own computer can help further. It reads the same live facts, picks the answer that fits, or answers in that person's own words. Every figure it says is checked against the game, a sentence with an invented one is cut, and anything you ask to be done is read back to you before it happens. Here it has only been tested with a stand-in model. The microphone uses your browser's speech recognition, which may send sound to the browser's maker. A few labels on the photographed wall are not explained anywhere public, so those panels follow the most likely reading. The room camera is a drawing.
+- Conversations follow written rules, so some sentences will still miss. When one does, the person looks through everything that is going on for a true answer before giving up. The microphone uses your browser's speech recognition, which may send sound to the browser's maker. A few labels on the photographed wall are not explained anywhere public, so those panels follow the most likely reading. The room camera is a drawing.
 - Shetland and Greenlink boxes are not on the photograph. They are added in free space.
 - Sources listed in public registers are included. The main register starts at 150 kW, and older entries at 1 MW. Smaller ones come from OpenStreetMap, which has most small wind turbines but not all. Where the map gives no size, it is worked out from the rotor or the maker, or taken as 11 kW. The registers give no size for 105 sites.
 - Solar installations are the published number and size for each region. Which homes have them is an estimate, guided by 599,574 roofs that have been mapped one by one.
@@ -148,10 +148,10 @@ node test.js
 ```
 
 <details>
-<summary><b>What the 80 checks cover</b></summary>
+<summary><b>What the 78 checks cover</b></summary>
 <br>
 
-80 checks: the load flow, a 24-hour automatic run, a large trip, saving, blackout restoration, every scenario and action, the 2019 event, the metered starting mixes, opening and closing dates, voltage, towns, the wall against the network, dispatch message layout, every question you can ask in three different years, the telephone numbers, what typed speech means, orders by telephone, wrong read-backs, more than 1,100 plain questions, what a station refuses and for how long, 300 ways of giving and correcting an order, 75 ways of booking a cable, every question a caller might be asked, holding and hanging up, haggling, whether frequency drifts when left alone, every caller and story, and whether ringing people beats sitting still.
+78 checks: the load flow, a 24-hour automatic run, a large trip, saving, blackout restoration, every scenario and action, the 2019 event, the metered starting mixes, opening and closing dates, voltage, towns, the wall against the network, dispatch message layout, every question you can ask in three different years, the telephone numbers, what typed speech means, orders by telephone, wrong read-backs, more than 1,100 plain questions, what a station refuses and for how long, 300 ways of giving and correcting an order, 75 ways of booking a cable, every question a caller might be asked, holding and hanging up, haggling, whether frequency drifts when left alone, every caller and story, and whether ringing people beats sitting still.
 
 </details>
 
@@ -190,12 +190,11 @@ node test.js
 | `game/sense.js` | What callers know, and yes or no |
 | `game/facts.js` | Answers questions from live figures |
 | `game/ask.js` | More questions by who you ask, advice, follow-ups and courtesies |
-| `game/know.js` | Everything going on, in sentences, for anybody and for the language model |
+| `game/know.js` | Everything going on, in sentences, for anybody |
 | `game/deep.js` | Inertia, voltage, faults, the local grid and other countries, on the telephone |
 | `game/chatter.js` | Anything that is not about work |
 | `game/guide.js` | What is moving and why, what to do next, advice on every alarm |
 | `game/screens.js` | Extra wall screens and the substation busbar diagram |
-| `game/mind.js` | Optional language model: what did you mean, and free chat |
 | `game/phone.js` | Numbers, lines and conversations |
 | `game/career.js` | Goals, shift of the day, awards, the paper |
 | `game/lessons.js` | The seven lessons |

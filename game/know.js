@@ -1,5 +1,5 @@
 /* Everything that is going on, in sentences. Every part of the live game is put into words here, true at this moment, so that
-   anybody can be asked about it and the language model can read all of it. Nothing here is stored: each line is worked out when somebody asks.
+   anybody can be asked about it. Nothing here is stored: each line is worked out when somebody asks.
    A line is { d: what it is about, t: the sentence, w: who would know it }. w: r the room, g power stations, t neighbouring countries, o line owners, d distribution, * anybody. No DOM. */
 (function () {
 'use strict';
@@ -57,14 +57,11 @@ function find(text, more = '', n = 12, who = null) {
   return L.filter(q => q.v > 0).sort((a, b) => b.v - a.v).slice(0, n); }
 const role = c => ({ gen: 'g', tso: 't', to: 'o', dno: 'd', desk: 'r', in: 'r' })[Sim.contact(c.id)?.k] || '*', before = c => (c.tr || []).slice(-4).map(q => q[1]).join(' ');
 
-/* For the language model: who and what it may talk about. First what always matters, then what was asked about, then the rest of the headlines, to a fixed length */
-const CORE = /^(the time and date|frequency now|how short or long we will be in 15|demand now|alarms|weather, temp|the price of power now)/;
-const brief = (c, text, room = 3600) => { const r = role(c), L = find(text, before(c), 26, r), core = all().filter(q => CORE.test(q.d)), out = [], far = [], seen = new Set(); let left = room; const put = (a, q) => { if (seen.has(q.t) || left < q.t.length) return; seen.add(q.t); left -= q.t.length + 1; a.push(q.t); }; for (const q of L) put(q.own ? out : far, q); for (const q of core) put(q.own ? out : far, q); if (left > 600) for (const q of all()) if (left > 500 && q.w == '*') put(out, q); return { near: out, far }; };
-/* Without a model: when nobody has a written answer, the closest true thing they would know. Silence if nothing is close */
+/* When nobody has a written answer, the closest true thing they would know. Silence if nothing is close */
 const answer = (c, text) => { if (!/\?|\b(what|when|why|how|who|where|which|whose|tell me|any|is|are|do|does|did|has|have|can|will)\b/i.test(text)) return null; const r = role(c), L = find(text, '', 4), q = L[0]; if (!q || q.hit < .58 || q.v < 3.2 || words(text).length < 1) return null; if (q.own === false || !(q.w == '*' || q.w.includes(r))) { const k = { o: 'tsm', t: 'trade', d: 'dno-' + (q.z ?? Sim.contact(c.id)?.z ?? 9), r: 'nbe', g: null }[q.w.replace('r', '')[0] || 'r'], p = k && k != c.id && Sim.contact(k) ? Sim.person(k) : null; return r == 'r' ? q.t : p ? `I wouldn’t know that from here. ${p.n} would: ${Sim.contact(k).n.split(',')[0]}, ${X.rec(k)?.num || 'on the desk'}.` : null; } const b = L[1]; return b && b.v > q.v * .93 && b.hit >= q.hit && b.d != q.d && q.t.length + b.t.length < 170 ? `${q.t} ${b.t}` : q.t; };
 const zones = t => { const x = String(t).toLowerCase(), o = [...new Set([...ZN.map((z, i) => x.includes(z[1].toLowerCase()) ? i : -1).filter(i => i >= 0), ...REG.filter(r => r[0].test(x)).flatMap(r => r[1])])]; return o; }, lands = t => LAND.filter(r => r[1].test(String(t).toLowerCase())).map(r => r[0]);
-Sim.know = { PART, all, find, brief, answer, words, role, zones, lands, sites: t => (globalThis.Grasp?.sites?.(t) || []).map(q => Array.isArray(q) ? q[0] : q) };
-X.fromKnown = (c, ...a) => { const t = answer(c, ...a); if (t && c) c.weak = (c.weak || 0) + 1; return t; }; /* found by its words, not understood: better than nothing, and the first thing a language model may improve on */
+Sim.know = { PART, all, find, answer, words, role, zones, lands, sites: t => (globalThis.Grasp?.sites?.(t) || []).map(q => Array.isArray(q) ? q[0] : q) };
+X.fromKnown = answer;
 /* They did not like the first answer: the next best true line that says something else */
 X.another = (c, text, gave = '') => { const r = role(c), o = Sim.contact(c.id)?.k == 'gen' && X.outQ ? X.outQ(c, X.parse(text, '', {})) : null; if (o && o != gave && !o.includes(gave)) return o; const q = find(text, before(c), 6, r).find(q => q.own && q.hit > .4 && !gave.includes(q.t) && !q.t.includes(gave)); return q ? q.t : null; };
 /* The referee. ans is what somebody was about to say. If it hardly touches what was asked, and there is a true line that does, they say that instead. sure: the reply was written for a question much like this one, so it takes more to overrule it */

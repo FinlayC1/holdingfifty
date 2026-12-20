@@ -1,5 +1,5 @@
 /* Why anything is out of service. Every broken unit, dead line and silent cable has one cause, and everybody who looks or asks gets the same one:
-   the station on the telephone, the panel, the outage list and the language model. The cause fits what kind of plant it is and how long it will be off.
+   the station on the telephone, the panel and the outage list. The cause fits what kind of plant it is and how long it will be off.
    Only the number of the cause is kept in the save; the words live here. No DOM. */
 (function () {
 'use strict';
@@ -187,11 +187,6 @@ const FOLLOW = [
   ['before', /\b(happened|had (this|it)|done (this|it)|seen (this|it)) before\b|\bsame as last\b|\blast time\b|\bis (this|it|that) (usual|normal|common|a regular)\b|\bhow often\b|\b(happen|happens) (a lot|often|much)\b/, (c, m) => m.arc ? null : PAST[m.k] || 'Not that I can remember.'],
   ['sure', /\bhow (sure|certain|confident) (are|is)\b/, () => rp(['Sure enough to ring you.', 'As sure as I can be from here.', 'I’ve had two people look at it.'])]];
 X.follow = (c, p, m = D.msg(c)) => { if (!m || m.arc || p.code) return null; const raw = String(p.raw || '').toLowerCase(), z = subj(m), F = X.facts?.(m), time = X.sense?.(raw).k == 'dur'; for (const [k, re, f] of FOLLOW) { if (!re.test(raw) && !re.test(p.x0) || time && !/^(since|again|tell)$/.test(k)) continue; /* asked how long or when: only a time will do */ if (/\b(cost|pay|price|money|quid|pounds)\b|£/.test(raw) && k != 'again') return null; const t = f(c, m, z, F, raw); if (t && !/undefined|NaN/.test(t)) { if (z?.k == 'u') c.subj = [z.i], c.subT = S().t; return t; } } return null; };
-/* the same answers, for the language model: what it may say about the thing it rang about */
-const SAY = { others: 'how the other units or lines are', to: 'what it would come down to', mw: 'how many megawatts are at stake', now: 'what it is making or carrying now', since: 'when it started', asked: 'what National Control asked for', short: 'how far short of the order this is', before: 'whether it has happened before', safe: 'whether it is safe', number: 'the number to ring back on' };
-const answers = (c, m) => { if (!m || m.arc) return []; const z = subj(m), F = X.facts?.(m), i = about(m), L = i != null ? [{ d: 'which unit it is', t: `It is ${M.u[i].n}, at ${n0(S().u[i].p)} of ${n0(M.u[i].cap)} megawatts.` }] : []; for (const [k, , f] of FOLLOW) if (SAY[k]) { let t = null; try { t = f(c, m, z, F, ''); } catch { t = null; } if (t && !/undefined|NaN/.test(t)) L.push({ d: SAY[k], t }); } return L; };
-X.callFacts = (c, m) => answers(c, m).map(q => q.t).join(' ');
-const could1 = X.could; X.could = (c, p, text) => { const L = could1(c, p, text), m = D.msg(c); for (const q of answers(c, m)) if (!L.some(z => z.t == q.t)) L.unshift(q); return L; };
 /* a line that is out, named by the two ends of it */
 const lineQ = (c, p) => { if (!WHYQ.test(p.x0) && !/\b(work|doing|what.?s on)\b/.test(p.x0) || p.mw != null && p.mw > 999) return null; const i = (Grasp.circuits(p.x0) || []).find(i => S().ck[i]); if (i == null) return null; const q = circuit(i), w = S().ck[i].w; c.lastCk = i; return `${M.ckn(i).replace(/ \d+kV$/, '').replace('–', ' to ')} ${M.par[i]} ${w == 'F' ? 'tripped' : w == 'S' ? 'is out because you asked for it' : 'is out on planned work'}${w == 'S' ? '' : `: ${q.why}`}. ${w == 'F' ? 'Somebody has to walk it before it goes back. ' : ''}${q.back ? `Back ${when(q.back)}.` : 'It comes back when you say.'}`; };
 /* the whole list, for anybody in the room */
