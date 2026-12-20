@@ -369,6 +369,7 @@ test('“max output” and “all” at quick plant mean every unit that is read
   const said = (id, ...L) => { const c = ring(id); let a = ''; for (const t of L) a = tell(c, t); X.hang(c.n, 1); return a; };
   for (const t of ['max output please', '90 from all', 'all to 90', 'all three to 90']) { const U = set(/^Ffestiniog [1-3]$/, k => !k); { const a = said(who('Ffestiniog'), t); assert(/all three units to 90/i.test(a), t + ': ' + a); } }
   set(/^Ffestiniog [1-3]$/, k => !k); assert(/all three units to 50/i.test(said(who('Ffestiniog'), 'unit 1 to 50', 'no, all of them')), 'no, all of them');
+  for (const [t, re] of [['1 and 2 to -90', /units 1 and 2 pumping at 90 MW each/i], ['both pump at 60', /pumping at 60 MW each/i], ['1 and 2 to -100', /pump at 90 at most.*90 on both/i], ['1 and 2 to minus 100', /pump at 90 at most/i], ['pump 150', /pumping at 90 MW and unit 2 pumping at 60/i]]) { set(/^Ffestiniog [1-3]$/, k => !k); const a = said(who('Ffestiniog'), t); assert(re.test(a), t + ': ' + a); }
   const P = set(/^Pembroke/, k => k < 2), a = said(who('Pembroke'), 'max output please'); assert(/units? \d+ to \d+ MW and unit \d+ to \d+ MW, so/i.test(a) && !/three|four|five/.test(a), 'a cold gas unit was started for max: ' + a); });
 
 test('planning twice at the same moment changes nothing: the other desks’ work is not done again every half hour', () => {
