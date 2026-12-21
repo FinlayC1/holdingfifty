@@ -148,10 +148,10 @@ node test.js
 ```
 
 <details>
-<summary><b>What the 79 checks cover</b></summary>
+<summary><b>What the 80 checks cover</b></summary>
 <br>
 
-79 checks: the load flow, a 24-hour automatic run, a large trip, saving, blackout restoration, every scenario and action, the 2019 event, the metered starting mixes, opening and closing dates, voltage, towns, the wall against the network, dispatch message layout, every question you can ask in three different years, the telephone numbers, what typed speech means, orders by telephone, wrong read-backs, more than 1,100 plain questions, what a station refuses and for how long, 300 ways of giving and correcting an order, 75 ways of booking a cable, every question a caller might be asked, holding and hanging up, haggling, whether frequency drifts when left alone, every caller and story, and whether ringing people beats sitting still.
+80 checks: the load flow, a 24-hour automatic run, a large trip, saving, blackout restoration, every scenario and action, the 2019 event, the metered starting mixes, opening and closing dates, voltage, towns, the wall against the network, dispatch message layout, every question you can ask in three different years, the telephone numbers, what typed speech means, orders by telephone, wrong read-backs, more than 1,100 plain questions, what a station refuses and for how long, 300 ways of giving and correcting an order, 75 ways of booking a cable, every question a caller might be asked, holding and hanging up, haggling, whether frequency drifts when left alone, every caller and story, and whether ringing people beats sitting still.
 
 </details>
 
@@ -185,6 +185,7 @@ node test.js
 | `game/talk.js` | Small talk, explanations, questions people ask you |
 | `game/grasp.js` | Understands instructions: amounts, times, places, typing errors |
 | `game/answers.js` | What each kind of contact does with an instruction |
+| `game/plain.js` | The ways an order can be worded, for stations, cables, lines and local networks |
 | `game/orders.js` | Reads orders to stations: units, figures, corrections |
 | `game/links.js` | Reads orders and questions about cables |
 | `game/sense.js` | What callers know, and yes or no |
