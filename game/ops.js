@@ -88,7 +88,7 @@ Object.assign(Sim.EV, {
   reacts(v) { S().z.forEach(z => { z.re = v; z.man = 1; }); Sim.voltage(); }
 });
 const down0 = Sim.EV.itDown; if (down0) Sim.EV.itDown = (...a) => { S().st.cni = (S().st.cni || 0) + 1; return down0(...a); };
-Sim.ops = { SVC, held, rv, schemes, armed, mwOf, most, able, tick, watch, buy, yr, rows: () => { const V = SVC(), r = rv(); return Object.keys(V).map(k => ({ k, ...V[k], hu: round(held(k, 1)), hd: round(held(k, -1)), us: [...(r.T[k]?.up || []), ...(r.T[k]?.dn || [])].filter(q => S().rv.on.includes(q[0]) && S().u[q[0]].b != null).length, who: [...new Set((r.T[k]?.up || []).map(q => name(q[0])))] })); } };
+Sim.ops = { SVC, held, room, rv, schemes, armed, mwOf, most, able, tick, watch, buy, yr, rows: () => { const V = SVC(), r = rv(); return Object.keys(V).map(k => ({ k, ...V[k], hu: round(held(k, 1)), hd: round(held(k, -1)), us: [...(r.T[k]?.up || []), ...(r.T[k]?.dn || [])].filter(q => S().rv.on.includes(q[0]) && S().u[q[0]].b != null).length, who: [...new Set((r.T[k]?.up || []).map(q => name(q[0])))] })); } };
 
 /* ---------- saying it ---------- */
 const X = Sim.Phone, D = X.kit, { rp, con } = D, mw = v => `${n0(v)} megawatts`, SRV = /\b(quick|fast|slow|balancing|short ?term( operating)?|operating) ?reserves?\b|\bstor\b/, pick = x => /\bslow|stor\b|short ?term|operating\b/.test(x) ? 'SR' : /\bbalancing\b/.test(x) ? 'BR' : 'QR';

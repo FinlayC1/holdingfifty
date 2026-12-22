@@ -1,0 +1,16 @@
+name = "holdingfifty-counter"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# the only site allowed to send to it
+ORIGIN = "https://finlayc1.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "holdingfifty"
+database_id = "put the id from `wrangler d1 create` here"
+
+# once a day, forget anything older than thirteen months
+[triggers]
+crons = ["17 4 * * *"]
