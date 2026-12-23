@@ -34,6 +34,9 @@ Nothing balances itself. Demand moves, the market's plan is never quite right, a
 - **Keep your word.** Promise a station an hour's peace, or somebody a call back, and you are held to it.
 - **Every shift has a story.** A hum in a turbine, smoke near a line, a hospital on its last transformer. What you say early decides what happens at the worst moment.
 - **Play yesterday.** The real schedules, demand, wind and prices of any day in the last six weeks. At the end, your frequency beside the one the real control room held.
+- **44 minutes on the phone.** 30 November 2026, when the software that sends instructions stopped at 07:54 and the real room ran the country by telephone. Your frequency is set beside theirs.
+- **2027.** Eight shifts through the year that engineers in the real control room were reported to have warned about. Do well and you choose what gets mended. What you leave gets worse.
+- **Your career is yours to keep.** Copy a save code or save it to a file, and load it on another computer. On a phone, add the game to your home screen.
 
 - **Send orders by screen, or ring and talk.** They read it back and you confirm. They can also say no.
 - **Move the cables.** Book power in from abroad, send it out, and haggle over the price.
@@ -117,7 +120,9 @@ Callers speak aloud in your browser's own voices; mute them on the call or in Se
 <br>
 
 - From 2018 on, each station starts at its metered output (or notified level where metering is not published) and follows the schedule it really notified. National demand, embedded wind and solar, cable flows and prices are the published half-hourly figures. The starting mix is checked against the metered totals by the test suite.
-- Play yesterday is built in your browser from what each station notified, the metered total for each kind of plant, NESO's estimate of local wind and sun, and the market price. Wind farms are scaled to the metered total, because each farm's own meter reading is not published for about a week. Faults and calls are the game's own. The real frequency is Elexon's record, one reading every fifteen seconds.
+- Play yesterday is built in your browser from what each station notified, the metered total for each kind of plant, NESO's estimate of local wind and sun, and the market price. Each wind farm is put where the control room's own instructions put it, then all are scaled to the metered total, because each farm's own meter reading is not published for about a week. Gas the control room called on is missing from the schedules, so gas stations in England and Wales are brought nine tenths of the way to the metered total. The rest is yours to find. Faults and calls are the game's own. The real frequency is Elexon's record, one reading every fifteen seconds.
+- 30 November 2026 is built the same way. The time and length of the failure, and the wind held on instructions, are as reported from the control room's own report, which is not public. When the second failure came that day is a guess. The frequency is Elexon's record: 49.88 to 50.15 Hz during the 44 minutes. In the game the border carries 5.8 GW as the shift begins; the meter read 5.3 to 6.1 that morning.
+- The year 2027 is made up, around a warning reported in December 2026. The eclipse on 2 August is real: about 42% of the sun over London at ten.
 - The July 1990 evening is an estimate. No unit-level record is public, so the fleet is the real one, placed in cost order, and sized to the fuel shares given in Parliament that year.
 - 9 August 2019 was checked against the official report: with the response held that day, the same sequence of losses takes frequency to 48.8 Hz and disconnects one stage of demand. With today's holding it does not.
 
@@ -161,13 +166,15 @@ Plain files, no build and nothing to install. To run the tests:
 node test.js
 ```
 
-The [player counter](counter) is separate and optional. Until its address is filled in, the game sends nothing to anybody.
+Every check also runs on GitHub on each update ([checks.yml](.github/workflows/checks.yml)), in four parts. Phrases to try on the telephone, and what each should do, are in [test-phrases.txt](test-phrases.txt): one a line, easy to add to.
+
+The [player counter](counter) is separate and optional. The same address can hold a table of scores for the shift of the day, which a player joins by pressing a button. Until its address is filled in, the game sends nothing to anybody.
 
 <details>
-<summary><b>What the 96 checks cover</b></summary>
+<summary><b>What the 103 checks cover</b></summary>
 <br>
 
-96 checks: the load flow, a 24-hour automatic run, a large trip, saving, blackout restoration, every scenario and action, the 2019 event, the metered starting mixes, a year of weather, demand, prices, wind farms, boundaries and cable flows against the real figures, reactive power by night and day, how the rest of the grid behaves when it blows, whether what is said to be in hand can really be sent, when stores fill up, opening and closing dates, voltage, towns, the wall against the network, dispatch message layout, every question you can ask in three different years, the telephone numbers, what typed speech means, orders by telephone, wrong read-backs, more than 1,100 plain questions, what a station refuses and for how long, 300 ways of giving and correcting an order, 75 ways of booking a cable, every question a caller might be asked, holding and hanging up, haggling, whether frequency drifts when left alone, every caller and story, whether ringing people beats sitting still, decisions and how they are marked, promises, every shift story played both ways, the first shift from the first word to the last, turning the public record into a day you can play, and the player counter.
+103 checks: the load flow, a 24-hour automatic run, a large trip, saving, blackout restoration, every scenario and action, the 2019 event, the metered starting mixes, a year of weather, demand, prices, wind farms, boundaries and cable flows against the real figures, reactive power by night and day, how the rest of the grid behaves when it blows, whether what is said to be in hand can really be sent, when stores fill up, 801 things people really type on the phone, 30 November 2026, the year 2027, save codes, today's table, opening and closing dates, voltage, towns, the wall against the network, dispatch message layout, every question you can ask in three different years, the telephone numbers, what typed speech means, orders by telephone, wrong read-backs, more than 1,100 plain questions, what a station refuses and for how long, 300 ways of giving and correcting an order, 75 ways of booking a cable, every question a caller might be asked, holding and hanging up, haggling, whether frequency drifts when left alone, every caller and story, whether ringing people beats sitting still, decisions and how they are marked, promises, every shift story played both ways, the first shift from the first word to the last, turning the public record into a day you can play, and the player counter.
 
 </details>
 
@@ -219,7 +226,8 @@ The [player counter](counter) is separate and optional. Until its address is fil
 | `game/guide.js` | What is moving and why, what to do next, advice on every alarm |
 | `game/screens.js` | Extra wall screens and the substation busbar diagram |
 | `game/phone.js` | Numbers, lines and conversations |
-| `game/career.js` | Goals, shift of the day, awards, the paper |
+| `game/career.js` | Goals, shift of the day, awards, the paper, save codes |
+| `game/y2027.js` | The year 2027: its shifts, what gets mended and what gets worse |
 | `game/lessons.js` | The seven lessons |
 | `game/odd.js` | The text copied by “Didn’t make sense” |
 | `game/map.js` | Maps, wall drawing and charts |
@@ -258,6 +266,7 @@ Built on public data from NESO, Elexon, the network companies, DESNZ, the ONS an
 - Primary substations: Zhou, Essayeh and Morstyn, [Great Britain Primary Substation Datasets](https://zenodo.org/records/10866260), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), from the six network companies. Names are tidied, and each is tied to the nearest matching supply point.
 - Solar installations: DESNZ, [Solar photovoltaics deployment](https://www.gov.uk/government/statistics/solar-photovoltaics-deployment), November 2026. Open Government Licence v3.0.
 - Inertia: NESO, [Frequency Risk and Control Report 2025](https://www.neso.energy/document/360881/download) and its [supplement](https://www.neso.energy/document/379676/download). Compensators: NESO's stability tender results, phases [1](https://www.neso.energy/document/162081/download), [2](https://www.neso.energy/document/248466/download) and [3](https://www.neso.energy/document/356586/download).
+- 30 November 2026 and the warning about 2027: [Grid Alert](https://gridalert.co.uk/news/neso-control-room-44-minutes), [Watt-Logic](https://watt-logic.com/2026/12/17/flying-blind-nesos-poor-systems-put-grid-operability-at-risk/) and [Montel](https://www.montelnews.com/news/uk-grid-risks-becoming-unmanageable-by-end-2027-engineers-warn/3528955), all reporting The Times. The eclipse: [Orbital Radar](https://orbitalradar.com/eclipse/2027-august-2/london).
 - Reserve: NESO's [Slow Reserve webinar](https://www.neso.energy/document/377886/download), [Quick Reserve phase 2](https://www.neso.energy/document/359531/download) and [Quick Reserve](https://www.neso.energy/industry-information/balancing-services/reserve-services/quick-reserve). Intertrips: [the contracts at the Scottish border](https://www.neso.energy/document/247836/download) and [NESO's specification](https://www.neso.energy/document/292751/download). Scorecard: [NESO's report for October 2026](https://www.neso.energy/document/390556/download). 6 November 2026: [Watt-Logic](https://watt-logic.com/2026/11/07/was-neso-panic-buying-spare-capacity-on-6-november-2026/).
 - Abroad: [minimum inertia in the Nordic system](https://www.fingrid.fi/globalassets/dokumentit/fi/tiedotteet/2025---requirements-for-minimum-inertia-in-the-nordic-power-system.pdf), [Irish operating limits](https://www.sem-o.com/sites/semo/files/2026-08/Wk36_2026_Weekly_Operational_Constraints_Update.pdf), [North Sea Link's 1,100 MW limit](https://www.no2nuclearpower.org.uk/news/electricity-supplies-12-12-26/), [how Spain lost its voltage](https://www.powermag.com/anatomy-of-a-blackout-findings-from-the-spain-portugal-grid-collapse-final-report/).
 - Coastline: Natural Earth, public domain.

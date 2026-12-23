@@ -10,6 +10,10 @@ The day, the country, phone or computer, the site that sent them, and what was p
 
 Players can switch it off in Settings. It is off for anyone whose browser asks not to be tracked.
 
+## Today's table
+
+The same address holds a table for the shift of the day, which is the same shift for everyone. A score goes on it only when the player presses the button. They appear under a call sign the game picks, such as Copper 214, so there are no names and nothing anybody can type. It takes the browser's word for the score.
+
 ## Setting it up
 
 You need a free Cloudflare account and Node. Run these from this folder:

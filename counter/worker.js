@@ -1,5 +1,6 @@
 /* The player counter: one Cloudflare Worker and one D1 database.
    POST /e   the game sends what happened, in small batches
+   POST /t   somebody puts today's score on the table, by pressing a button. GET /t?d=2027-01-31 is the table
    GET  /    a private page for whoever runs the game: who is playing, how many, and what they did. Asks for a password (ADMIN_KEY)
    What is kept: the day, the country, phone or computer, and what was played. What is not: names, addresses, or anything that follows a person from one day to the next.
    A visitor is counted once a day by a hash of their address and browser with a secret and the date. The address itself is never written down, and tomorrow the hash is different. */
@@ -14,7 +15,9 @@ const SCHEMA = [
   'CREATE TABLE IF NOT EXISTS sess (id TEXT PRIMARY KEY, day TEXT, vis TEXT, t0 INTEGER, t1 INTEGER, dev TEXT, cc TEXT, ref TEXT, back INTEGER, mins REAL DEFAULT 0, n INTEGER DEFAULT 0)',
   'CREATE INDEX IF NOT EXISTS sess_day ON sess(day, vis)',
   'CREATE TABLE IF NOT EXISTS ev (day TEXT, t INTEGER, s TEXT, k TEXT, a TEXT, b TEXT, n REAL, m REAL)',
-  'CREATE INDEX IF NOT EXISTS ev_day ON ev(day)'
+  'CREATE INDEX IF NOT EXISTS ev_day ON ev(day)',
+  'CREATE TABLE IF NOT EXISTS best (day TEXT, vis TEXT, w INTEGER, n INTEGER, score INTEGER, f INTEGER, t INTEGER, PRIMARY KEY (day, vis, w, n))',
+  'CREATE INDEX IF NOT EXISTS best_day ON best(day, score)'
 ];
 let ready = false; const init = async db => { if (!ready) { for (const q of SCHEMA) await db.prepare(q).run(); ready = true; } };
 
@@ -34,6 +37,18 @@ async function take(req, env) {
     ...keep.map(e => db.prepare('INSERT INTO ev (day, t, s, k, a, b, n, m) VALUES (?, ?, ?, ?, ?, ?, ?, ?)').bind(d, now, id, e[0], str(e[1], 40), str(e[2], e[0] == 'feel' || e[0] == 'err' ? 300 : 40), num(e[3]), num(e[4])))
   ]);
   return no(204);
+}
+
+/* The table for the shift of the day. Players have a call sign, a word and a number the game picks, sent as two numbers: there is nothing anybody can type, so nothing to look over.
+   ponytail: it takes the browser's word for the score. Anybody determined can cheat; checking would mean playing the shift again here */
+const dayOk = d => /^\d{4}-\d{1,2}-\d{1,2}$/.test(d || '') && Math.abs(Date.parse(d.replace(/-(\d)(?=-|$)/g, '-0$1')) + 432e5 - Date.now()) < 1.6 * DAY, whole = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
+async function table(req, env, u) {
+  const head = { 'access-control-allow-origin': env.ORIGIN || '*', vary: 'origin', 'cache-control': 'no-store' }, no = c => new Response(null, { status: c, headers: head }), post = req.method == 'POST'; if (post && env.ORIGIN && req.headers.get('origin') !== env.ORIGIN) return no(403);
+  let j = { d: u.searchParams.get('d') }; if (post) { const b = await req.text(); if (b.length > 300) return no(413); try { j = JSON.parse(b); } catch { return no(400); } } if (!dayOk(j?.d) || post && !(whole(j.w, 0, 63) && whole(j.n, 1, 999) && whole(j.score, 0, 100) && whole(j.f, 0, 100))) return no(400);
+  await init(env.DB); const db = env.DB, d = j.d; let rank = null;
+  if (post) { const vis = (await sha([env.SALT || env.ADMIN_KEY, d, req.headers.get('cf-connecting-ip') || '', req.headers.get('user-agent') || ''].join('|'))).slice(0, 16); if (((await db.prepare('SELECT COUNT(*) AS c FROM best WHERE day = ? AND vis = ?').bind(d, vis).first())?.c || 0) > 40) return no(429); /* a classroom shares one address, a script does not stop at forty */
+    await db.prepare('INSERT INTO best (day, vis, w, n, score, f, t) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(day, vis, w, n) DO UPDATE SET score = max(score, excluded.score), f = CASE WHEN excluded.score > score THEN excluded.f ELSE f END').bind(d, vis, j.w, j.n, j.score, j.f, Date.now()).run(); rank = (await db.prepare('SELECT COUNT(*) AS c FROM best WHERE day = ? AND score > (SELECT score FROM best WHERE day = ? AND vis = ? AND w = ? AND n = ?)').bind(d, d, vis, j.w, j.n).first()).c + 1; }
+  const L = (await db.prepare('SELECT w, n, score, f FROM best WHERE day = ? ORDER BY score DESC, f DESC, t LIMIT 20').bind(d).all()).results, c = (await db.prepare('SELECT COUNT(*) AS c, AVG(score) AS a FROM best WHERE day = ?').bind(d).first()); return Response.json({ top: L.map(q => [q.w, q.n, q.score, q.f]), n: c.c, avg: c.a == null ? null : Math.round(c.a), rank }, { headers: head });
 }
 
 /* everything the page shows, from the last 30 days of sessions and the last 7 of events */
@@ -61,6 +76,7 @@ export default {
     const u = new URL(req.url);
     if (req.method == 'OPTIONS') return new Response(null, { status: 204, headers: { 'access-control-allow-origin': env.ORIGIN || '*', 'access-control-allow-methods': 'POST', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400' } });
     if (req.method == 'POST' && u.pathname == '/e') { try { return await take(req, env); } catch (e) { console.log('take', e.message); return new Response(null, { status: 500 }); } }
+    if (u.pathname == '/t' && (req.method == 'POST' || req.method == 'GET')) { try { return await table(req, env, u); } catch (e) { console.log('table', e.message); return new Response(null, { status: 500, headers: { 'access-control-allow-origin': env.ORIGIN || '*' } }); } }
     if (req.method != 'GET' || !['/', '/data'].includes(u.pathname)) return new Response('Nothing here', { status: 404 });
     if (!env.ADMIN_KEY || env.ADMIN_KEY.length < 12) return new Response('Set a secret called ADMIN_KEY, at least 12 characters long, first.', { status: 503 });
     let pw = ''; try { pw = atob((req.headers.get('authorization') || '').replace(/^Basic /, '')).replace(/^[^:]*:/, ''); } catch { /* not a password at all */ }
@@ -69,7 +85,7 @@ export default {
     return u.pathname == '/data' ? Response.json(F, { headers: head }) : new Response(page(F), { headers: { ...head, 'content-type': 'text/html; charset=utf-8', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'" } });
   },
   /* once a day: forget anything older than thirteen months */
-  async scheduled(_, env) { await init(env.DB); const d = day(Date.now() - 395 * DAY); await env.DB.batch(['sess', 'ev'].map(t => env.DB.prepare(`DELETE FROM ${t} WHERE day < ?`).bind(d))); }
+  async scheduled(_, env) { await init(env.DB); const d = day(Date.now() - 395 * DAY); await env.DB.batch(['sess', 'ev', 'best'].map(t => env.DB.prepare(`DELETE FROM ${t} WHERE day < ?`).bind(d))); }
 };
 
 const page = F => `<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Holding Fifty: who is playing</title>

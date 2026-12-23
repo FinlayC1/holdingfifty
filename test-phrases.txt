@@ -1,0 +1,804 @@
+# What people type on the phone, and the right answer. Read by test.js.
+# station | what is said, / between turns | the answer: a number is the change in megawatts read back, 0 is no order,
+# unit:level is that unit at that level, /words/ is what the reply must be about, t is when it starts, f is until when
+Dinorwig | need a couple of hundred megawatts off you | 200
+Dinorwig | couple hundred more please | 200
+Dinorwig | alright mate can you chuck us a couple hundred meg | 200
+Dinorwig | can i have half a gig | 500
+Dinorwig | gimme half a gigawatt | 500
+Dinorwig | half a gig please | 500
+Dinorwig | a gig please as fast as you can | 1000
+Dinorwig | give us a quick 250 burst for ten minutes | 250
+Dinorwig | i need about 400 fast | 400
+Dinorwig | fire up two of your units flat out | 600
+Dinorwig | run two at 150 each | 300
+Dinorwig | two units at full please | 600
+Dinorwig | one unit flat out | 300
+Dinorwig | three hundred and fifty please, quick as you like | 350
+Dinorwig | everything youve got | 1200
+Dinorwig | give me the lot | 1200
+Dinorwig | all of it now | 1200
+Dinorwig | cheers thats everything | 0
+Dinorwig | thats everything thanks | 0
+Dinorwig | that's everything for now | 0
+Dinorwig | that will be all | 0
+Dinorwig | thats all for now ta | 0
+Dinorwig | nothing today thanks just checking in | 0
+Dinorwig | everything ok there? | 0
+Dinorwig | is everything alright | 0
+Dinorwig | everything running fine? | 0
+Dinorwig | 200 up / actually make it 300 | 300
+Dinorwig | give me 200 / no sorry 250 | 250
+Dinorwig | give me 200 / make it 300 but only for half an hour | 300
+Dinorwig | give me 200 / 300 actually | 300
+Dinorwig | give me 200 / i meant 400 | 400
+Dinorwig | give me 200 / double it | 400
+Dinorwig | give me 400 / halve that | 200
+Dinorwig | give me 200 / 100 more than that | 300
+Dinorwig | give me 200 / a bit less, 150 | 150
+Dinorwig | give me 200 / not 200, 120 | 120
+Dinorwig | give me 200 / only 100 | 100
+Dinorwig | give me 200 / just the one unit | 200
+Dinorwig | give me 200 / all on unit 4 | 200
+Dinorwig | give me 200 / yes / and another 100 | 100
+Dinorwig | give me 400 / yes / cheers thats everything | 0
+Dinorwig | give me 400 / yes / thats all thanks bye | 0
+Dinorwig | give me 400 / how long will that take | /second|minute/
+Dinorwig | give me 400 / what will it cost | /£/
+Dinorwig | give me 400 / hang on, how much water have you got | /full|hour|water/
+Dinorwig | give me 400 / how much water have you got | /full|hour|water/
+Dinorwig | give me 400 / is that ok for you | /yes|fine|no|problem|ok|right/i
+Dinorwig | give me 400 / can you hold that for two hours | /hour|full|minute|14:|16:/
+Dinorwig | how full is the lake | /full|hour/
+Dinorwig | how long could you keep 600 going | /hour|minute/
+Dinorwig | you got any more in the tank | /full|spare|there|up|hour/
+Dinorwig | how come only 4 of em are running | /out|unit|long|off|machine/
+Dinorwig | wrong number sorry | 0
+Dinorwig | is it raining up there | 0
+Dinorwig | start pumping please, 250 | -250
+Dinorwig | pump 200 | -200
+Dinorwig | take 300 off my hands | -300
+Dinorwig | can you soak up a couple of hundred | -200
+Dinorwig | ive got too much, can you pump half a gig | -500
+Dinorwig | units 3 and 4 to 120 | 3:120 4:120
+Dinorwig | 3 and 4 at 200 each | 3:200 4:200
+Dinorwig | 150 on 3, 250 on 5 | 3:150 5:250
+Dinorwig | pop unit 4 up to 200 | 4:200
+Dinorwig | 4 to 200 and leave the rest | 4:200
+Dinorwig | unit 5 full | 5:300
+Dinorwig | 300 at quarter to four | 300 t15:45
+Dinorwig | knock me up 300 for quarter past three | 300 t15:15
+Dinorwig | 300 from three till four | 300 t15:00 f16:00
+Dinorwig | give me 200 in ten minutes for half an hour | 200
+Dinorwig | knock it all off at quarter to four | /off|nothing|already/
+Dinorwig | 100 | 100
+Dinorwig | another hundred | 100
+Dinorwig | hundred and fifty more | 150
+Dinorwig | a hundred would do | 100
+Dinorwig | one fifty | 150
+Dinorwig | two fifty on the station | 250
+Dinorwig | could do with 80 | 80
+Dinorwig | id take 250 if youve got it | 250
+Dinorwig | whats the most you can give me | /1,200|1200|300/
+Grain | drop 100 would you | -100
+Grain | ease off by about 150 over the next twenty minutes | -150
+Grain | shave a hundred off unit 6 | -100
+Grain | take unit 8 down to 250 | 8:250
+Grain | can you lose 200 for me | -200
+Grain | trim unit 7 by 80 | -80
+Grain | unit 6 down 50 and unit 7 down 70 | -120
+Grain | take 60 off each of the big ones | -180
+Grain | 60 off each | -180
+Grain | 50 off all three | -150
+Grain | take a third off unit 6 | -133
+Grain | unit 7 down by a quarter | -105
+Grain | knock ten percent off everything | -111
+Grain | go down to minimum on all of them | -398
+Grain | everything to minimum | -398
+Grain | down 100 / make that 150 | -150
+Grain | down 100 / no 150 | -150
+Grain | down 100 / no wait up 5 | 5
+Grain | unit 6 down 100 / make it 140 | -140
+Grain | unit 6 down 100 / no i meant unit 7 | -100
+Grain | down 100 / not you, i meant unit 7 only | -100
+Grain | down 100 / scrap that | 0
+Grain | down 100 / never mind | 0
+Grain | down 100 / no leave it | 0
+Grain | down 100 / forget i said anything | 0
+Grain | down 100 / is that going to be a problem | /no|problem|fine|minute/i
+Grain | down 100 / will that cause you any trouble | /no|problem|fine|minute|trouble/i
+Grain | down 100 / how quick | /minute/
+Grain | down 100 / whats that going to cost me | /£/
+Grain | down 100 / yes / actually put it back | 100
+Grain | down 100 / yes / sorry undo that | 100
+Grain | leave it as is | 0
+Grain | stay where you are please | 0
+Grain | i was gonna ask you to come down but never mind | 0
+Grain | dont do anything yet | 0
+Grain | whats unit 7 up to | /7/
+Grain | why is unit 1 off | /1|price|sold|wanted|off/i
+Grain | are you gonna be ok for the peak | /yes|we should|we will|peak/i
+Grain | any problems over there | /no|fine|sweet|nothing|problem|good/i
+Grain | how quickly can you shed 200 | /minute/
+Grain | whos this | /[A-Z][a-z]+/
+Grain | unit 2 can come down by a third | /unit 2|got a unit/
+Grain | could you possibly be ready to go by teatime | /yes|minute/i
+Grain | whats the least you can run at | /230|250|720/
+Grain | come down a touch | -90
+Grain | go up a smidge | /flat out|nothing|any higher|\d/
+Grain | shut unit 8 | 8:0
+Grain | unit 8 off at 5 please | 8:0 t17:00
+Grain | come off by 6 | /off|18:00|all of them|which/i
+Grain | all off by 6 | -1108
+Pembroke | bring on another unit | /unit|all|nothing|running|other/i
+Pembroke | can you be up at full load for half five | 39
+Pembroke | please reduce by three hundred megawatts from 3pm until 4pm | -300 t15:00 f16:00
+Pembroke | reduce output 10 percent | -213
+Pembroke | drop to 90 percent | /./
+Pembroke | your lowest price for going up | /£/
+Pembroke | whats your best price to go up 30 | /£/
+Pembroke | is 200 less doable | /yes|can|200|down/i
+Pembroke | could you manage 200 less | -200
+Pembroke | would 300 less be a problem | /no|yes|300|can|down/i
+Pembroke | id like 200 less if thats alright | -200
+Pembroke | two hundred less | -200
+Pembroke | minus 200 | -200
+Pembroke | -200 | -200
+Pembroke | 200 off please, and hold it till six | -200 f18:00
+Pembroke | 200 less then back to normal at 4 | -200 f16:00
+Pembroke | can you give me 200 less for an hour | -200
+Pembroke | half of what youre doing now | /219|half|make it/
+Pembroke | cut your output in half | /219|half|make it/
+Pembroke | bring 11 and 21 down 50 each | -100
+Pembroke | 11 down 50 21 down 80 | -130
+Pembroke | swap 60 from 11 to 41 | /./
+Drax | give me 150 more in 20 mins time | 150
+Drax | give me 100 more / is that done yet | /no|not|yes|haven|correct|said/i
+Drax | give me 100 more / whats up with unit 2 | /2/
+Drax | bring yourselves down 200 over the next hour gently | -200
+Drax | give me 100 more / split it between 2 and 4 | /4|2|left|room|top/
+Drax | unit 4 to full | 4:645
+Drax | wind unit 4 up to 500 | 4:500
+Drax | get unit 4 to 500 by 3 | 4:500
+Drax | stick another 100 on unit 4 | 100
+Drax | unit 4 plus 100 | 100
+Drax | another 50 from number 4 | 50
+Drax | 4 can go up 60 | 60
+Drax | i dont need you anymore, back to your plan | /plan|programme|own/i
+Cruachan | evening, any chance of 90 | 90
+Cruachan | im short, what can you do for me | /megawatt|\d/
+Cruachan | right im a bit light here, 60 please | 60
+Cruachan | give me a hundred and twenty for twenty minutes | 120
+Cruachan | drop it back to 60 | /60/
+Cruachan | hows the water looking | /full|hour|water|%/
+Cruachan | ok we're good now, stand down | /plan|programme|own|nothing|moved/i
+Dinorwig | whack 5 and 6 on full | 5:300 6:300
+Dinorwig | i need a big one, 900 | 900
+Dinorwig | 80 percent of everything | 960
+Dinorwig | three units, 200 a piece | 600
+Dinorwig | can you cover a thousand meg loss | /1,?000|yes|1,?200|\d/i
+Dinorwig | half your max | 600
+Dinorwig | 400 for me by ten past three | 400
+Dinorwig | give us 500 and hold it there till five | 500 f17:00
+Dinorwig | 250 asap / sorry 350 | 350
+Dinorwig | 250 asap / 350 | 350
+Dinorwig | 250 asap / thats too much, do 180 | 180
+Dinorwig | 250 asap / not enough, 400 | 400
+Dinorwig | 250 asap / bump it to 300 | 300
+Dinorwig | 250 asap / knock 50 off that | 200
+Dinorwig | 250 asap / add 50 to that | 300
+Dinorwig | 250 asap / just use unit 3 | 250
+Dinorwig | 250 asap / spread it over all of them | 250
+Dinorwig | 250 asap / leave it for now | 0
+Dinorwig | 250 asap / ive changed my mind | 0
+Dinorwig | 250 asap / no thats wrong | 0
+Dinorwig | 250 asap / for how long can you do that | /hour|minute/
+Dinorwig | 250 asap / starting at three | 250 t15:00
+Dinorwig | 250 asap / until 4 | 250 f16:00
+Dinorwig | 250 asap / perfect go / now stop | /off|stop|plan|own|nothing|0|down/i
+Dinorwig | 250 asap / yep / bit more, 50 | 50
+Dinorwig | 250 asap / yep / right you can take that off now | /own|plan|off|less/i
+Dinorwig | 250 asap / yep / how are you getting on | /\w+/
+Dinorwig | could we have three hundred from you in five minutes time | 300
+Dinorwig | id appreciate 200 | 200
+Dinorwig | 200 wouldnt go amiss | 200
+Dinorwig | id kill for 200 right now | 200
+Dinorwig | as much as you can for ten minutes | 1200
+Dinorwig | max everything | 1200
+Dinorwig | whos on tonight | /[A-Z][a-z]+/
+Dinorwig | did you get my last instruction | /\w+/
+Dinorwig | switch to pumping | /how|pump|figure/i
+Dinorwig | pump with 4 and 5 | 4:-300 5:-300
+Dinorwig | fill the lake up a bit | -100
+Dinorwig | ramp up slowly to 600 | 600
+Dinorwig | i want 600 in total from you | 600
+Dinorwig | can unit 6 do 280 | 6:280
+Dinorwig | unit 6 280 unit 5 280 | 5:280 6:280
+Dinorwig | three on 250 the rest on 100 | /./
+Grain | lower all units by 40 | /120|40/
+Grain | bring everything down by 40 | /40/
+Grain | i need you 120 lower | -120
+Grain | you need to come down 120 | -120
+Grain | could you shed 90 | -90
+Grain | pull back 110 please | -110
+Grain | pull unit 7 back to 300 | 7:300
+Grain | rein it in by 130 | -130
+Grain | im long, lose 160 | -160
+Grain | theres too much on, take 160 off | -160
+Grain | reduce to 900 | -208
+Grain | set the station at 900 | -208
+Grain | go to 950 total | -158
+Grain | 950 on the station / make it 1000 | -108
+Grain | 950 on the station / no 900 | -208
+Grain | unit 6 to 300 / no 320 | 6:320
+Grain | unit 6 to 300 / and unit 7 | 6:300 7:300
+Grain | unit 6 to 300 / sorry unit 7 | 7:300
+Grain | unit 6 to 300 / actually leave 6, do 7 instead | 7:300
+Grain | unit 6 to 300 at 3 / make it half past | 6:300 t15:30
+Grain | unit 6 to 300 / at 4 oclock | 6:300 t16:00
+Grain | unit 6 down by 60 / same on 7 | -120
+Grain | unit 6 down by 60 / 80 | -80
+Grain | 8 off then 6 up to max | 8:0 6:406
+Grain | shut 8 and 6 to the top | 8:0 6:406
+Grain | everything except 7 to min | 6:250 8:230
+Grain | keep 7 as it is and drop the others by 30 | -60
+Grain | is unit 6 behaving | /6|fine|nothing/i
+Grain | when did unit 7 last trip | /\w+/
+Grain | how long to get unit 4 on | /minute/
+Grain | get unit 4 going | 4:5
+Grain | start number 1 | 1:5
+Grain | cancel everything | /\w+/
+Grain | what have i got you doing | /\w+/
+Grain | read that back to me | /\w+/
+Grain | drop 100 / say again | /100|unit/i
+Grain | drop 100 / correct | 0
+Grain | drop 100 / thats right yes | 0
+Grain | drop 100 / no no no, up 5 | 5
+Grain | drop 100 / wait what did you say | /100|unit/i
+Grain | drop 100 / who am i speaking to | /[A-Z][a-z]+/
+Grain | ta bye | 0
+Grain | whats the weather doing | /\w+/
+Pembroke | knock 5 percent off | -107
+Pembroke | give me 40 less on each | -200
+Pembroke | bring unit 31 down as low as itll go | 31:219
+Pembroke | 31 to minimum, others stay put | 31:219
+Pembroke | turn 51 down by 90 for half an hour from 3 | -90 t15:00 f15:30
+Pembroke | take 51 off the bars | 51:0
+Pembroke | can 51 come off | 51:0
+Pembroke | what does it cost to turn you down | /£/
+Pembroke | how low can you go | /219|1,?095/
+Pembroke | how low could you go without tripping | /219|1,?095/
+Pembroke | 1500 please | -637
+Pembroke | one thousand five hundred on the station by four | -637
+Pembroke | come down to fifteen hundred | -637
+Pembroke | id like you at 1500 | -637
+Pembroke | whats spare | /38|\d/
+Pembroke | anything left to give | /38|\d/
+RTE | morning, i need 300 off you at six | /300/
+RTE | can i buy 500 for the peak | /500/
+RTE | how much for 500 at 5 | /£/
+RTE | sell you 400 at three | /400/
+RTE | i want to send you half a gig from 4 till 6 | /500/
+RTE | cut the import by 300 from 5 | /300/
+RTE | are you tight tonight | /\w+/
+RTE | how are your nukes doing | /\w+/
+RTE | cheers thats everything | /\w+/
+RTE | whats the price in france right now | /£|€|\d/
+TenneT | can you do 200 on britned from five | /200/
+TenneT | 200 at five / too much / 100 then | /100/
+TenneT | 200 at five / whats that in total | /£/
+TenneT | 200 at five / make it 300 | /300/
+Dinorwig | hello its control, i need 450 straight away please | 450
+Dinorwig | we've lost a big one, everything you can | 1200
+Dinorwig | drax has tripped, 600 now | 600
+Dinorwig | can you go to 700 | 700
+Dinorwig | youre doing 0, i want 350 | 350
+Dinorwig | bring yourselves up to 480 | 480
+Dinorwig | how about 220 | 220
+Dinorwig | lets say 330 | 330
+Dinorwig | 330ish | 330
+Dinorwig | 90 a unit | 360
+Dinorwig | 90 each on 3 and 6 | 3:90 6:90
+Dinorwig | unit three one hundred, unit four two hundred | 3:100 4:200
+Dinorwig | send me 280 for a quarter of an hour | 280
+Dinorwig | 400 from half three to half four | 400 t15:30 f16:30
+Dinorwig | at 1530 give me 400 | 400 t15:30
+Dinorwig | have 400 ready for half past four | /\w+/
+Dinorwig | 200 / 250 / 300 | 300
+Dinorwig | give me 300 / no i said 200 | 200
+Dinorwig | give me 300 / that should be 330 | 330
+Dinorwig | give me 300 / sorry can you make it 310 instead | 310
+Dinorwig | give me 300 / hmm 280 | 280
+Dinorwig | give me 300 / and another 50 | 350
+Dinorwig | give me 300 / plus 50 | 350
+Dinorwig | give me 300 / on units 3 and 4 | 300
+Dinorwig | give me 300 / just from 5 | 300
+Dinorwig | give me 300 / for twenty minutes | 300
+Dinorwig | give me 300 / not yet | 0
+Dinorwig | give me 300 / hold on | /rush|ok|time|wait/i
+Dinorwig | give me 300 / hold on, cancel | 0
+Dinorwig | give me 300 / whats it going to cost | /£/
+Dinorwig | give me 300 / how much will you have left after | /%|hour|full|left/
+Dinorwig | give me 300 / yes / great cheers | 0
+Dinorwig | give me 300 / yes / ok and stop at 3 | /15:00|off|3/
+Dinorwig | give me 300 / yes / make it 400 | 100
+Dinorwig | give me 300 / yes / no wait, 200 | -100
+Dinorwig | give me 300 / yes / double it | 300
+Dinorwig | thats lovely, everything's fine now, bye | 0
+Dinorwig | nothing just seeing how you are | 0
+Dinorwig | everything alright your end | 0
+Dinorwig | everything is under control | 0
+Dinorwig | whats everything costing me | /\w+/
+Dinorwig | id rather not use you tonight | 0
+Dinorwig | we may need you later | 0
+Dinorwig | i might want 300 at teatime | /\w+/
+Dinorwig | are all your units available | /3|unit|4|out/i
+Dinorwig | how long since you last ran | /\w+/
+Ffestiniog | all four up | /\w+/
+Ffestiniog | 60 per unit | /60/
+Ffestiniog | everything you have for as long as you can | /\w+/
+Grain | i want you 100 down by three | -100
+Grain | be 100 lower by 3 | -100
+Grain | down a hundred at five and back up at six | -100 t17:00 f18:00
+Grain | drop a hundred for an hour | -100
+Grain | off with unit 8 | 8:0
+Grain | id like unit 8 off please | 8:0
+Grain | we dont need unit 8 | /8/
+Grain | unit 8s not needed after 6 | /8/
+Grain | keep unit 8 on | 0
+Grain | dont turn unit 8 off | 0
+Grain | dont go below 1000 | 0
+Grain | no more than 1050 please | -58
+Grain | 6 and 7 down 30 each | -60
+Grain | drop 6 by thirty and 7 by forty | -70
+Grain | drop both the big ones by 50 | -100
+Grain | take 6 to 350, 7 to 360 and leave 8 | 6:350 7:360
+Grain | can you drop to three fifty on six | 6:350
+Grain | 6 at 350? | 6:350
+Grain | drop 200 / that's a lot, 120 | -120
+Grain | drop 200 / less than that, 150 | -150
+Grain | drop 200 / all of it off unit 7 | /7|230|low/
+Grain | drop 200 / 100 each on 6 and 7 | -200
+Grain | drop 100 / from unit 6 | -100
+Grain | drop 100 / evenly across the three | -100
+Grain | drop 100 / at 3 | -100 t15:00
+Grain | drop 100 / until 6 | -100 f18:00
+Grain | drop 100 / wheres that coming from | /unit|7|\w+/
+Grain | drop 100 / why unit 7 | /\w+/
+Grain | drop 100 / no the other way, up | /\w+/
+Grain | drop 100 / yes / and 50 more | -50
+Grain | drop 100 / yes / back to normal please | 100
+Grain | how much are you making | /399|1,108/
+Grain | what do you charge to come down | /£/
+Grain | if i asked you to drop 200 could you | /yes|200|can|i’d/i
+Grain | busy tonight? | /\w+/
+Grain | hows it going | /\w+/
+Pembroke | lose 1000 | -1000
+Pembroke | get rid of 250 | -250
+Pembroke | 250 fewer | -250
+Pembroke | lighten the load by 250 | -250
+Pembroke | turn everything down 10 | /./
+Pembroke | i need units 11 and 31 off by 8 | 11:0 31:0
+Pembroke | 11 off, 21 to minimum, rest as they are | 11:0 21:222
+Pembroke | swap 11 and 21 round | /\w+/
+Pembroke | down to 1800 then 1600 at 5 | /1,?800|1,?600/
+Pembroke | what would you do if i asked for 100 | /\w+/
+RTE | need 600 from you between 5 and 7 | /600|5|£/
+RTE | can i have 250 more at half five | /250/
+RTE | give me 250 more at 5 / 90 | /£|agreed|done|laugh|no/i
+RTE | give me 250 more at 5 / no thanks | /\w+/
+RTE | give me 250 more at 5 / until 8 | /20:00|8/
+RTE | take 300 off me tonight at 8 | /300/
+RTE | ive got 400 spare do you want it | /400/
+Statnett | how are the lakes | /\w+/
+Statnett | 200 more from 4 | /200|flat out/
+Dinorwig | giev me 200 | 200
+Dinorwig | 200 pleae | 200
+Dinorwig | two hunderd | 200
+Dinorwig | u3 200 u4 200 | 3:200 4:200
+Dinorwig | 3 @ 200 | 3:200
+Dinorwig | +200 | 200
+Dinorwig | up 200 til 4 | 200 f16:00
+Dinorwig | 200mw 3pm | 200 t15:00
+Dinorwig | 200mw at 3pm for 30 mins | 200 t15:00
+Dinorwig | weve lost nsl so i need 400 | 400
+Dinorwig | frequency is dropping, 500 quick | 500
+Dinorwig | kettles going on in a minute, stand by for 300 | /\w+/
+Dinorwig | half time in five minutes. 600 when i shout | /\w+/
+Dinorwig | how fast can you get to 600 | /second|minute/
+Dinorwig | could you do 600 if i needed it | /yes|600|can|i’d/i
+Dinorwig | whats your maximum | /300|1,?200/
+Dinorwig | why arent you running | /\w+/
+Dinorwig | whens unit 1 back | /\w+/
+Dinorwig | what happened to unit 2 | /\w+/
+Dinorwig | your units 1 and 2 are they back yet | /\w+/
+Dinorwig | id like to book 300 for 6 oclock | 300 t18:00
+Dinorwig | pencil in 300 at 6 | 300 t18:00
+Dinorwig | from 5 give me 400 then drop to 200 at 6 | /400|200/
+Dinorwig | 600 please / that was a mistake, 60 | 60
+Dinorwig | 600 please / sorry i meant six fifty | 650
+Dinorwig | 600 please / no thats 500 | 500
+Dinorwig | 600 please / change that to 550 | 550
+Dinorwig | 600 please / reduce that to 400 | 400
+Dinorwig | 600 please / a hundred less | 500
+Dinorwig | 600 please / half that | 300
+Dinorwig | 600 please / two units only | 600
+Dinorwig | 600 please / from units 5 and 6 only | 600
+Dinorwig | 600 please / not unit 3 | 600
+Dinorwig | 600 please / no you know what leave it | 0
+Dinorwig | 600 please / yeah do it | 0
+Dinorwig | 600 please / affirmative | 0
+Dinorwig | 600 please / spot on | 0
+Dinorwig | 600 please / nope | 0
+Dinorwig | 600 please / nah | 0
+Dinorwig | 600 please / can you do it in two minutes | 600
+Dinorwig | 600 please / will the water last | /hour|minute|full|%/
+Dinorwig | 600 please / yes / right come off now | /\w+/
+Dinorwig | 600 please / yes / drop to 400 | -200
+Dinorwig | 600 please / yes / down 200 | -200
+Dinorwig | 600 please / yes / thanks for that | 0
+Dinorwig | 600 please / yes / keep it there till five | /17:00|5/
+Dinorwig | 600 please / yes / is it working | /\w+/
+Dinorwig | sorry what was your name again | /[A-Z][a-z]+/
+Dinorwig | had a good weekend | 0
+Dinorwig | im new here, what do you do | 0
+Dinorwig | never mind | 0
+Dinorwig | forget it bye | 0
+Dinorwig | no more thanks | 0
+Dinorwig | that will do | 0
+Dinorwig | enough | 0
+Dinorwig | everything off | /off|already|nothing|running/i
+Grain | everything off | -1108
+Grain | off everything | /\w+/
+Grain | lower by two hundred | -200
+Grain | lower it to 1000 | -108
+Grain | back it off 90 | -90
+Grain | give me 90 back | /63/
+Grain | i can only take 1000 from you | -108
+Grain | demands falling away, come down 150 | -150
+Grain | b6 is full, come off 100 | -100
+Grain | wind is picking up so ill need you 200 lower from 4 | -200 t16:00
+Grain | 7s too high, put it at 350 | 7:350
+Grain | whats 6 doing | /399|6/
+Grain | can 6 go any higher | /\d|no|flat/i
+Grain | 6 off at midnight | 6:0 t00:00
+Grain | bring 6 off, how long | /minute|\d/
+Grain | half on 7 | /7|213/
+Grain | 7 to half load | /230/
+Grain | 7 to 75% | /7|3\d\d/
+Grain | all three to 300 | /292/
+Grain | all of them at 300 | /292/
+Grain | 300 each | /292/
+Grain | 900 between the three of them | -208
+Grain | equal shares of 900 | /\w+/
+Grain | drop 150 / off which unit | /unit|\d/
+Grain | drop 150 / what does that leave you at | /\d/
+Grain | drop 150 / will you still be on tonight | /\w+/
+Grain | drop 150 / yes / now another 60 | -60
+Grain | drop 150 / yes / 60 more | -60
+Grain | drop 150 / yes / right back up again | 150
+Grain | drop 150 / yes / what did we agree | /\w+/
+Grain | drop 150 / yes / when will that be done | /minute|1\d:\d\d/
+Grain | is anyone there | /\w+/
+Grain | testing testing | 0
+Grain | asdf | 0
+Grain | ok | 0
+Grain | yes | 0
+Grain | 5 | /\w+/
+Grain | go on then | 0
+Pembroke | all five down 20 | -100
+Pembroke | all five down to 400 | -138
+Pembroke | drop two of them by 60 | -120
+Pembroke | take one off | /which|unit|one/i
+Pembroke | take one of them down to 300 | /300/
+Pembroke | lose a whole unit | /which|unit|off/i
+Pembroke | which ones cheapest to turn down | /\w+/
+Pembroke | drop the cheapest one by 100 | -100
+Pembroke | swap, 11 up 20 and 21 down 20 | /\d/
+Pembroke | from 6pm 1500, from 9pm 1200 | /\w+/
+Pembroke | match what you did yesterday | 0
+RTE | i need rid of 500 at 4 | /500/
+RTE | can you take 500 at four | /500/
+RTE | send 500 less from 4 | /500/
+RTE | 500 less please | /500/
+RTE | flip ifa round | /IFA/
+RTE | full import on ifa from 5 | /IFA/
+RTE | hello / whats going on over there | /\w+/
+RTE | need 300 at 5 / how about 100 | /£|laugh|no|agreed|done/i
+RTE | need 300 at 5 / fine | /done|programme|agreed/i
+RTE | need 300 at 5 / make it 6 | /18:00/
+Dinorwig | whats the chances of 250 | 250
+Dinorwig | any chance you can knock out 250 for me | 250
+Dinorwig | im 350 short | 350
+Dinorwig | were 350 short, can you help | 350
+Dinorwig | short by 350 | 350
+Dinorwig | need you up to 350 | 350
+Dinorwig | up you come, 350 | 350
+Dinorwig | 350 more from the mountain please | 350
+Dinorwig | full send | 1200
+Dinorwig | go go go | /\w+/
+Dinorwig | all hands on deck, 1000 | 1000
+Dinorwig | give me one thousand | 1000
+Dinorwig | 1.2 gig please | 1200
+Dinorwig | 0.4 gw | 400
+Dinorwig | could i trouble you for 200 | 200
+Dinorwig | would it be possible to have 200 | 200
+Dinorwig | is there any way you could give me 200 | 200
+Dinorwig | mind giving me 200 | 200
+Dinorwig | i was hoping for 200 | 200
+Dinorwig | 200 if poss | 200
+Dinorwig | 200, cheers | 200
+Dinorwig | 200!! | 200
+Dinorwig | 200??? | /200|\w+/
+Dinorwig | TWO HUNDRED NOW | 200
+Dinorwig | unit 4, 150. unit 5, 150. | 4:150 5:150
+Dinorwig | 4 and 5 to one fifty | 4:150 5:150
+Dinorwig | put 4 on 150 and 5 on 200 please | 4:150 5:200
+Dinorwig | 4:150, 5:200 | 4:150 5:200
+Dinorwig | 4 full 5 half | 4:300 5:150
+Dinorwig | hold unit 6 in reserve and give me 300 off the others | 300
+Dinorwig | 300 but keep 6 back | 300
+Dinorwig | dont use 6, 300 from the rest | 300
+Dinorwig | 200 now and another 200 at 3 | /200/
+Dinorwig | 200 for ten mins then off | 200
+Dinorwig | 200 until i say stop | 200
+Dinorwig | 200 indefinitely | 200
+Dinorwig | give me 500 / is that all from unit 3 | /unit|\d/
+Dinorwig | give me 500 / which units | /unit|\d/i
+Dinorwig | give me 500 / whats that per unit | /\d/
+Dinorwig | give me 500 / that sounds good | 0
+Dinorwig | give me 500 / yes please | 0
+Dinorwig | give me 500 / yes but make it 450 | 450
+Dinorwig | give me 500 / yes, and 100 more | 600
+Dinorwig | give me 500 / good. until six | 500 f18:00
+Dinorwig | give me 500 / sorry wrong station | 0
+Dinorwig | give me 500 / oops meant 50 | 50
+Dinorwig | give me 500 / that should say 400 | 400
+Dinorwig | give me 500 / no. 300. | 300
+Dinorwig | give me 500 / id rather have 450 | 450
+Dinorwig | give me 500 / up it to 600 | 600
+Dinorwig | give me 500 / drop it to 450 | 450
+Dinorwig | give me 500 / a bit more | /\w+/
+Dinorwig | give me 500 / yes / thats plenty | 0
+Dinorwig | give me 500 / yes / ease off to 300 | -200
+Dinorwig | give me 500 / yes / ok thats enough you can stop | /\w+/
+Dinorwig | give me 500 / yes / how much is that costing | /£/
+Dinorwig | give me 500 / yes / extend that to five | /17:00|5/
+Dinorwig | hiya, hows the lake | /full|%/
+Dinorwig | percentage full? | /%/
+Dinorwig | you awake | /\w+/
+Dinorwig | everythings gone wrong here | 0
+Dinorwig | everything is up the creek | 0
+Dinorwig | nobody told me anything | 0
+Dinorwig | i need everything in writing | 0
+Grain | im 150 over, help me out | -150
+Grain | were long by 150 | -150
+Grain | 150 too much on, can you take it | -150
+Grain | could you possibly drop by 150 | -150
+Grain | minus one fifty | -150
+Grain | one fifty less please | -150
+Grain | get down by 150 | -150
+Grain | cut 150 | -150
+Grain | cut to 950 | -158
+Grain | 150 down on what youre doing now | -150
+Grain | throttle back 100 | -100
+Grain | nudge it down 40 | -40
+Grain | bring us down gently, 100 | -100
+Grain | take 6 down to its minimum and hold | 6:250
+Grain | 6 to min, 7 to max | 6:250 7:426
+Grain | take the biggest one down by 100 | -100
+Grain | drop your smallest to minimum | 8:230
+Grain | turn off whichever is cheapest | /unit|off|which/i
+Grain | 100 off 6 or 7, i dont mind | -100
+Grain | drop 100 at 3 and another 100 at 4 | /100|one at a time/i
+Grain | reduce by 100 / starting when | /14:|now|\w+/
+Grain | reduce by 100 / as soon as you can | /\w+/
+Grain | reduce by 100 / no rush | /\w+/
+Grain | reduce by 100 / 120 if you can | -120
+Grain | reduce by 100 / split between 6 and 7 | -100
+Grain | reduce by 100 / i said increase | /\w+/
+Grain | reduce by 100 / sorry other way, increase by 10 | /\d/
+Grain | reduce by 100 / yes / all done? | /\w+/
+Grain | reduce by 100 / yes / cancel that last one | 100
+Grain | reduce by 100 / yes / hold there | /\w+/
+Grain | whats your ramp rate | /minute/
+Grain | how much notice to start unit 1 | /minute/
+Grain | will you be on overnight | /\w+/
+Grain | what are you paid to turn down | /£/
+Pembroke | shed 5 each | -25
+Pembroke | reduce unit 41 by 100 and unit 51 by 100 | -200
+Pembroke | reduce 41 and 51 by 100 | -100
+Pembroke | reduce 41 and 51 by 100 each | -200
+Pembroke | 11, 21, 31: minimum please | 11:220 21:222 31:219
+Pembroke | go to 1700 at four oclock please | /1,?700/
+RTE | im 500 short tonight at 7 can you help | /more to you/
+RTE | got 500 to spare at 3, want it | /500/
+RTE | whatll it cost me for 300 at 6 | /£/
+RTE | 300 at 6 please / bit steep | /£/
+RTE | 300 at 6 please / 80 | /£|done|price|laugh/i
+RTE | 300 at 6 please / ill think about it | /\w+/
+RTE | cancel what we booked | /\w+/
+Dinorwig | hey can you sort me out with 300 | 300
+Dinorwig | 300 needed urgently | 300
+Dinorwig | looking for a quick 300 | 300
+Dinorwig | 300 on the bars please | 300
+Dinorwig | fancy doing 300 for me | 300
+Dinorwig | i could really use 300 right about now | 300
+Dinorwig | put 300 on the system | 300
+Dinorwig | turn it up to 300 | 300
+Dinorwig | 300 extra wouldnt hurt | 300
+Dinorwig | make me 300 | 300
+Dinorwig | get 300 out of the hill for me | 300
+Dinorwig | three double oh | 300
+Dinorwig | 3 hundred | 300
+Dinorwig | 300 megawatts from any two units | 300
+Dinorwig | 150 from 3 and 150 from 4 | 3:150 4:150
+Dinorwig | split 300 between 4 and 5 | 4:150 5:150
+Dinorwig | 300 please, use whichever units you like | 300
+Dinorwig | match 300 | 300
+Dinorwig | carlisle has gone dark, i need 250 off you | 250
+Dinorwig | big pickup coming at 8, be ready with 600 | /\w+/
+Dinorwig | after the match ill want 600 | /\w+/
+Dinorwig | hold off for now | 0
+Dinorwig | sorry to bother you | 0
+Dinorwig | whats 300 worth to you | /£/
+Dinorwig | how long would 300 take | /second|minute/
+Dinorwig | how much juice have you got | /full|hour|%|\d/
+Dinorwig | whens your next maintenance | /\w+/
+Dinorwig | which of your units are out | /1|2|out/
+Dinorwig | tell me about unit 1 | /\w+/
+Dinorwig | 300 / actually no | 0
+Dinorwig | 300 / actually yes | 0
+Dinorwig | 300 / lets go with 350 | 350
+Dinorwig | 300 / hmm maybe 350 | 350
+Dinorwig | 300 / id say 350 | 350
+Dinorwig | 300 / round it up to 350 | 350
+Dinorwig | 300 / tell you what, 350 | 350
+Dinorwig | 300 / thats not enough. 400 | 400
+Dinorwig | 300 / minus 50 | 250
+Dinorwig | 300 / less 50 | 250
+Dinorwig | 300 / same again on top | 600
+Dinorwig | 300 / unit 3 only please | 300
+Dinorwig | 300 / dont use unit 3 | 300
+Dinorwig | 300 / and hold for an hour | 300
+Dinorwig | 300 / from quarter past | 300 t15:15
+Dinorwig | 300 / whos this | /[A-Z][a-z]+/
+Dinorwig | 300 / wait | /\w+/
+Dinorwig | 300 / y | 0
+Dinorwig | 300 / roger | 0
+Dinorwig | 300 / yes thats fine / thanks bye | 0
+Dinorwig | 300 / yes / hows it going | /\w+/
+Dinorwig | 300 / yes / bring it down to 100 | -200
+Dinorwig | 300 / yes / take it all off | -300
+Dinorwig | 300 / yes / ive changed my mind | /\w+/
+Dinorwig | 300 / yes / 200 more please | 200
+Dinorwig | 300 / yes / unit 3 to 200 | 3:200
+Grain | could you come down a hundred and ten | -110
+Grain | can you drop to a thousand | -108
+Grain | i need you to get off the system | /\w+/
+Grain | theres 200 too much | -200
+Grain | im trying to lose 200 | -200
+Grain | knock back to 1000 | -108
+Grain | whats the damage for 100 down | /£/
+Grain | give me a price for 100 off | /£/
+Grain | reduce unit 6 by a bit | /\d/
+Grain | drop everything by a tenth | -111
+Grain | lose half of unit 7 | /7|230/
+Grain | take 7 down as far as it goes | 7:230
+Grain | bring 7 in line with 8 | 7:290
+Grain | same level on all three, 280 | 6:280 7:280 8:280
+Grain | 6 down 40, 7 down 40, 8 down 40 | -120
+Grain | reduce 6 7 and 8 by 40 each | -120
+Grain | reduce 6, 7 and 8 by 40 | /40|120/
+Grain | not 6, but take 60 off 7 | -60
+Grain | leave 6 alone and drop the rest by 40 | -80
+Grain | everything but 8 down 40 | /40|80/
+Grain | 8 stays, others down 40 | /40|80/
+Grain | start both small ones | 1:5 4:5
+Grain | get the little ones ready | /\w+/
+Grain | when could unit 1 be on | /minute|\d\d:\d\d/
+Grain | drop 80 / that right | /\w+/
+Grain | drop 80 / nope, 90 | -90
+Grain | drop 80 / say 90 | -90
+Grain | drop 80 / 80 yes | 0
+Grain | drop 80 / down not up | /\w+/
+Grain | drop 80 / by 3 | -80
+Grain | drop 80 / in ten minutes | -80
+Grain | drop 80 / wheres that leave us | /\d/
+Grain | drop 80 / yes / i need that back now | /\w+/
+Grain | drop 80 / yes / make it 100 | -20
+Grain | drop 80 / yes / ok release | 80
+Pembroke | 100 down across the site | -100
+Pembroke | whole station down 100 | -100
+Pembroke | i want 2000 from you | /2,?000/
+Pembroke | hold at 2000 | /2,?000/
+Pembroke | hold steady | 0
+Pembroke | just carry on as you are | 0
+Pembroke | dont move | 0
+Pembroke | no change needed | 0
+Pembroke | drop off by 100 at half past | -100
+Pembroke | take 11 out of the running | /11/
+Pembroke | can you flex down 200 | -200
+Pembroke | whats your minimum if i leave 31 off | /\w+/
+RTE | 250 at 5 | /250/
+RTE | could you send another 250 from 5 oclock | /250/
+RTE | i need to offload 250 at 5 | /250/
+RTE | what are you charging tonight | /£|\w+/
+RTE | how much wind have you got | /\w+/
+RTE | 250 at 5 / deal | /done|agreed|programme|good/i
+RTE | 250 at 5 / 300 then | /300|£/
+RTE | 250 at 5 / no | /\w+/
+Cruachan | can i have 100 please | 100
+Cruachan | 100 please, for an hour | 100
+Cruachan | hi could you go to full output | 240
+Cruachan | how much have you got left in the reservoir | /%|full/
+Cruachan | give me what youve got | 240
+Cruachan | unit 1 to 60 | 1:60
+Cruachan | unit 1 to 60 / and unit 2 | 1:60 2:60
+Cruachan | both to 80 | 1:80 2:80
+Cruachan | ok thanks for your help | 0
+Dinorwig | we need 800 megawatts immediately | 800
+Dinorwig | please increase output by 400 | 400
+Dinorwig | increase to 400 | 400
+Dinorwig | set unit 3 to 250 and unit 4 to 100 | 3:250 4:100
+Dinorwig | units 3 to 5 at 200 | 3:200 4:200 5:200
+Dinorwig | all units to 100 | 3:100 4:100 5:100 6:100
+Dinorwig | all units up 100 | 400
+Dinorwig | bring unit 5 on at 150 | 5:150
+Dinorwig | 400 at half past four for an hour | 400 t16:30
+Dinorwig | 400 / no, 500 | 500
+Dinorwig | 400 / change it to 500 | 500
+Dinorwig | 400 / confirmed | 0
+Dinorwig | 400 / cancel that | 0
+Dinorwig | 400 / yes / stop now please | /\w+/
+Dinorwig | 400 / yes / another 200 | 200
+Dinorwig | how many units have you got available | /4|unit/i
+Dinorwig | what can you give me | /\d/
+Dinorwig | how much can you pump | /\d/
+Dinorwig | pump at full power | -1200
+Dinorwig | what time do you start tonight | /\w+/
+Dinorwig | why is unit 2 out | /\w+/
+Grain | please reduce by 200 | -200
+Grain | reduce output to 900 | -208
+Grain | please take unit 8 off | 8:0
+Grain | unit 8 off at 6pm please | 8:0 t18:00
+Grain | unit 6 to minimum | 6:250
+Grain | all units to minimum | -398
+Grain | reduce unit 7 by 100 until 5 | -100 f17:00
+Grain | reduce unit 7 by 100 / yes / thank you | 0
+Grain | reduce unit 7 by 100 / no, unit 6 | -100
+Grain | reduce unit 7 by 100 / no, 50 | -50
+Grain | increase unit 8 to 290 | /\w+/
+Grain | start unit 1 | 1:5
+Grain | how long until unit 1 could start | /minute/
+Grain | what is unit 6 doing | /399|6/
+Grain | whats your minimum load | /230|720/
+Grain | how much would it cost to reduce by 100 | /£/
+Grain | why are you running tonight | /\w+/
+Grain | return to your plan | /plan|programme|moved/i
+Grain | are you having any problems | /\w+/
+Pembroke | reduce by 500 | -500
+Pembroke | go to 1500 | -637
+Pembroke | reduce units 11 and 21 by 50 each | -100
+Pembroke | unit 41 off | 41:0
+Pembroke | take 200 off for two hours | -200
+Pembroke | take 200 off at 4 | -200 t16:00
+Pembroke | what is your maximum | /\d/
+Pembroke | reduce by 300 / how long will that take | /minute/
+Pembroke | reduce by 300 / that's correct | 0
+Pembroke | reduce by 300 / wrong, 200 | -200
+Drax | what are you doing on unit 2 | /2|\d/
+Drax | increase by 100 | 100
+Drax | unit 4 to maximum | 4:645
+Drax | reduce to 1200 | /1,?200/
+Drax | what do you charge | /£/
+RTE | can i buy 300 from 5 to 7 | /300/
+RTE | id like to sell 300 at 4 | /300/
+RTE | 300 more from france at 6 | /300/
+RTE | can i buy 300 at 5 / yes | /done|agreed|good|programme/i
+RTE | can i buy 300 at 5 / thats too expensive | /£/
+RTE | can i buy 300 at 5 / no thank you | /\w+/
+RTE | how is your system | /\w+/
+Statnett | can i buy 100 from 5 | /100|flat out/
+TenneT | reduce britned by 200 from 4 | /200/
+TenneT | increase the import by 200 at 5 | /200/
